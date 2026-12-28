@@ -45,6 +45,7 @@ for f in (root/'tools').glob('*.py'):
  text=f.read_text(encoding='utf-8')
  check('# SPDX-License-Identifier: MIT' in text and all('# '+s in text for s in mit.splitlines() if s),f)
 from master import load, MASTER, ANCHOR
+from reader import SITE, CAPTIONS
 content, records, blocks = load()
 main = root/'README.rst'
 landing = main.read_text(encoding='utf-8')
@@ -67,8 +68,19 @@ def checklink(u):
  refs+=1
 for link in re.findall(r'\]\(([^)\n]+)\)',content):
  checklink(link)
-for link in re.findall(r'<([^>]+)>'+chr(96)+'__',landing):
- checklink(link)
+check((root/'assets/cover.png').is_file() and 'assets/cover.png' in landing, 'Missing cover')
+indexes={main:landing}
+for record in records.values():
+ folder=(root/record['word']).parent/'README.rst'
+ if folder not in indexes:indexes[folder]=folder.read_text(encoding='utf-8')
+for rf,body in indexes.items():
+ for link in re.findall(r'<([^>]+)>'+chr(96)+'__',body):
+  if link.startswith(SITE):
+   link=link[len(SITE):]
+   if not link:continue
+  if link.endswith('/') and not link.startswith('https://'):
+   local_link(rf,link+'README.rst')
+  else:checklink(link)
 htmlids=re.findall(r'\sid="([^"]+)"',offline)
 check(len(htmlids)==len(set(htmlids)) and set(anchors)<=set(htmlids),'HTML anchors')
 for link in re.findall(r'<a [^>]*?href="([^"]+)"',offline):
@@ -86,7 +98,9 @@ for r in docs:
  t=blocks[k]
  check('### '+k+' · '+r['title']+'\n' in t and ('**'+k+'**') in t and '#### Revision history' in t,k)
  check(credit in t and '[CC BY 4.0]('+cc+')' in t,k)
- check('<'+r['word']+'>' in landing and 'href="'+r['word']+'"' in offline,k)
+ cat=indexes[w.parent/'README.rst']
+ check('<'+SITE+'#'+k.lower()+'>' in cat and '<'+SITE+r['word']+'>' in cat,k)
+ check(CAPTIONS[k] in cat and 'href="'+r['word']+'"' in offline,k)
  for j in r['related IDs'].split(', '):check(j in ids and ('['+j+' · ') in t and '](#'+j.lower()+')' in t,(k,j))
  for suffix in ('','-start','-forms'):check(k.lower()+suffix in ANCHOR.findall(t), k+suffix)
  if r['type']!='Guide':check('#### Annexure T' in t and r['measure or check'] in t,k)
@@ -120,6 +134,6 @@ for line in manifest.read_text(encoding='utf-8').splitlines():
  digest,filename=line.split('  ',1)
  check(hashlib.sha256(local_link(main,filename).read_bytes()).hexdigest()==digest,filename)
  listed.add(filename)
-files={f.relative_to(root).as_posix() for f in root.rglob('*') if published(f) and f.name!='SHA256SUMS' and (f.suffix in {'.md','.py','.docx','.csv','.txt','.html','.rst'} or f.name in {'.gitattributes','.gitignore','.nojekyll'})}
+files={f.relative_to(root).as_posix() for f in root.rglob('*') if published(f) and f.name!='SHA256SUMS' and (f.suffix in {'.md','.py','.docx','.csv','.txt','.html','.rst','.svg','.png','.ttf'} or f.name in {'.gitattributes','.gitignore','.nojekyll'})}
 check(listed==files,'Manifest and files differ: '+str(files^listed))
 print('OK. One master,',len(docs),'templates,',refs,'local references,',len(rows('topic-coverage.csv')),'planned topics,',len(rows('starter-sets.csv')),'starter sets and',len(listed),'file digests.')

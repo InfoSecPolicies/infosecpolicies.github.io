@@ -27,5 +27,5 @@
 from pathlib import Path
 import hashlib
 base=Path(__file__).resolve().parents[1]
-files=sorted(f for f in base.rglob('*') if f.is_file() and not f.is_symlink() and f.name!='SHA256SUMS' and not set(f.relative_to(base).parts)&{'.git','.venv','__pycache__','.private'} and (f.suffix in {'.md','.py','.docx','.csv','.txt','.html','.rst'} or f.name in {'.gitattributes','.gitignore','.nojekyll'}))
+files=sorted(f for f in base.rglob('*') if f.is_file() and not f.is_symlink() and f.name!='SHA256SUMS' and not set(f.relative_to(base).parts)&{'.git','.venv','__pycache__','.private'} and (f.suffix in {'.md','.py','.docx','.csv','.txt','.html','.rst','.svg','.png','.ttf'} or f.name in {'.gitattributes','.gitignore','.nojekyll'}))
 (base/'SHA256SUMS').write_bytes(''.join(hashlib.sha256(f.read_bytes()).hexdigest()+'  '+f.relative_to(base).as_posix()+'\n' for f in files).encode('utf-8'))
