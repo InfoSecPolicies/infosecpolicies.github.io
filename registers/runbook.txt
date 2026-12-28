@@ -1,0 +1,23 @@
+Private runbook outline
+
+Copy this outline into a restricted system. Use a new copy for each service. Keep the public example blank.
+
+| Field | Complete locally |
+| --- | --- |
+| Authority | Parent SOP, scope, accountable owner, delegate, decision limits |
+| Preconditions | Approved change or case ID, dependencies, recovery access, impact limits and safe window |
+| Inputs | Trusted tools and versions, asset IDs, baseline state and authorised vault references |
+| Communication | Verified contact route, fallback channel and next update time |
+| Stop | Safety condition, service degradation, uncertain scope or missing authority |
+| Recovery | Rollback point, decision owner, fallback service and integrity checks |
+| Sign-off | Outcome, remaining risk, next owner, independent review and record retention |
+
+| Step | Operator and approved action | Expected result | On failure | Evidence ID |
+| --- | --- | --- | --- | --- |
+| 1 | Confirm preconditions | | | |
+| 2 | Perform the approved operation | | | |
+| 3 | Validate service and data | | | |
+| 4 | Hand over and review | | | |
+
+
+© 2026 Cybersecurity Policies and SOPs contributors · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/

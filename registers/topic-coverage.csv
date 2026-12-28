@@ -1,0 +1,41 @@
+planned number,requested topic,initial reference lead,delivered ID,canonical path,basis
+1,Information Security Policy,ISO 27001 / CERT-In,POL-01,Cybersecurity_Master.md#pol-01,Covered
+2,Cybersecurity Policy,CERT-In / NIST,POL-02,Cybersecurity_Master.md#pol-02,Covered
+3,Information Security Risk Management Policy,ISO 27005 / NIST,POL-03,Cybersecurity_Master.md#pol-03,Covered
+4,Information Asset Management Policy,ISO 27002 / CIS,POL-04,Cybersecurity_Master.md#pol-04,Covered
+5,Information Classification and Handling Policy,ISO 27002 / NIST,POL-05,Cybersecurity_Master.md#pol-05,Covered
+6,Access Control Policy,ISO 27002 / CIS,POL-06,Cybersecurity_Master.md#pol-06,Covered
+7,Password and Authentication Policy,NIST / CIS,POL-07,Cybersecurity_Master.md#pol-07,Covered
+8,Privileged Access Management Policy,ISO 27002 / CIS,POL-08,Cybersecurity_Master.md#pol-08,Covered
+9,Acceptable Use Policy,CIS / SANS,POL-09,Cybersecurity_Master.md#pol-09,Covered
+10,Email and Internet Usage Policy,SANS / CIS,POL-10,Cybersecurity_Master.md#pol-10,Covered
+11,Remote Access and VPN Policy,ISO 27002 / NIST,POL-11,Cybersecurity_Master.md#pol-11,Covered
+12,Endpoint Security Policy,CIS / NIST,POL-12,Cybersecurity_Master.md#pol-12,Covered
+13,Server Security and Hardening SOP,CIS Benchmarks / NIST,SOP-13,Cybersecurity_Master.md#sop-13,Covered
+14,Network Security Policy,ISO 27002 / CIS,POL-14,Cybersecurity_Master.md#pol-14,Covered
+15,Firewall Management SOP,NIST / CIS,SOP-15,Cybersecurity_Master.md#sop-15,Covered
+16,Vulnerability Management Policy,CIS / NIST,POL-16,Cybersecurity_Master.md#pol-16,Covered
+17,Patch Management SOP,NIST SP 800-40,SOP-17,Cybersecurity_Master.md#sop-17,Covered
+18,Security Monitoring and Log Management SOP,NIST / ISO 27002,SOP-18,Cybersecurity_Master.md#sop-18,Covered
+19,Cybersecurity Incident Response Policy,CERT-In / ISO 27035 / NIST,POL-19,Cybersecurity_Master.md#pol-19,Covered
+20,Malware Incident Handling SOP,CERT-In / NIST,SOP-20,Cybersecurity_Master.md#sop-20,Covered
+21,Ransomware Response SOP,CISA / CERT-In,SOP-21,Cybersecurity_Master.md#sop-21,Covered
+22,Digital Evidence Preservation and Forensics SOP,NIST / CERT-In,SOP-22,Cybersecurity_Master.md#sop-22,Covered
+23,Backup and Restoration SOP,NIST / ISO 27002,SOP-23,Cybersecurity_Master.md#sop-23,Covered
+24,Disaster Recovery Policy,ISO 22301 / NIST,POL-24,Cybersecurity_Master.md#pol-24,Covered
+25,Business Continuity Policy,ISO 22301,POL-25,Cybersecurity_Master.md#pol-25,Covered
+26,Change Management Policy,ISO 27002 / CIS,POL-26,Cybersecurity_Master.md#pol-26,Covered
+27,Secure Software Development Policy,OWASP / CERT-In,POL-27,Cybersecurity_Master.md#pol-27,Covered
+28,Database Security Policy,ISO 27002 / CIS,POL-28,Cybersecurity_Master.md#pol-28,Covered
+29,Encryption and Cryptographic Key Management Policy,ISO 27002 / NIST,POL-29,Cybersecurity_Master.md#pol-29,Covered
+30,Removable Media Security Policy,ISO 27002 / NIST,POL-30,Cybersecurity_Master.md#pol-30,Covered
+31,Cloud Security Policy,ISO 27017 / CSA,POL-31,Cybersecurity_Master.md#pol-31,Covered
+32,Third-Party and Vendor Security Policy,ISO 27036 / CIS,POL-32,Cybersecurity_Master.md#pol-32,Covered
+33,Mobile Device and BYOD Policy,ISO 27002 / CIS,POL-33,Cybersecurity_Master.md#pol-33,Covered
+34,Security Awareness and Training Policy,ISO 27002 / CERT-In,POL-34,Cybersecurity_Master.md#pol-34,Covered
+35,Information Disposal and Media Sanitisation SOP,NIST SP 800-88,SOP-35,Cybersecurity_Master.md#sop-35,Covered
+36,Cybersecurity Audit Policy and SOP,CERT-In / ISO 27001,POL-36 / SOP-36,Cybersecurity_Master.md#pol-36 / Cybersecurity_Master.md#sop-36,Split mandate and procedure
+37,Vulnerability Assessment and Penetration Testing SOP,CERT-In / OWASP,SOP-37,Cybersecurity_Master.md#sop-37,"Governance, safety and independent assurance"
+38,Security Exception and Risk Acceptance Policy,ISO 27001 / NIST,POL-38,Cybersecurity_Master.md#pol-38,Covered
+39,Physical Security Policy,ISO 27002,POL-39,Cybersecurity_Master.md#pol-39,Covered
+40,Third-Party Security Audit SOP,ISO 27036 / CIS,SOP-40,Cybersecurity_Master.md#sop-40,Covered

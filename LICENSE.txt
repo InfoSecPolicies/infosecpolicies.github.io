@@ -1,0 +1,12 @@
+Cybersecurity Policies and SOPs
+Copyright (c) 2026 Cybersecurity Policies and SOPs contributors
+
+The policies, SOPs, guides, original supporting documentation, forms and register content
+are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+See LICENSES/CC-BY-4.0.txt and https://creativecommons.org/licenses/by/4.0/.
+
+The original scripts in tools, including code for the generated reader,
+are licensed under the MIT License. See LICENSES/MIT.txt.
+
+Original third-party works, marks and dependencies retain their own terms.
+See the licence scope and attribution sections in Cybersecurity_Master.md.
