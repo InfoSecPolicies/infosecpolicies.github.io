@@ -1,79 +1,88 @@
 .. image:: assets/cover.png
-   :alt: Cybersecurity policies, SOPs and guides. Browse all 63 documents.
-   :target: https://mrn3o.github.io/cybersecurity-policies-and-sops/
+   :alt: InfoSecPolicies. Open the cybersecurity library.
+   :target: https://infosecpolicies.github.io/
 
-**Version 1.0**   ·   `Read online <https://mrn3o.github.io/cybersecurity-policies-and-sops/#catalogue>`__   ·   `Download all 63 templates <https://github.com/MrN3O/cybersecurity-policies-and-sops/archive/refs/heads/main.zip>`__   ·   `Starter sets <https://mrn3o.github.io/cybersecurity-policies-and-sops/#starter-sets>`__   ·   `How to give credit <https://mrn3o.github.io/cybersecurity-policies-and-sops/#reuse>`__
+`Explore the library ↗ <https://infosecpolicies.github.io/>`__   ·   `Starter sets <https://infosecpolicies.github.io/#starter-sets>`__   ·   `Sources <https://infosecpolicies.github.io/#sources>`__   ·   `Reuse & attribution <https://infosecpolicies.github.io/#reuse>`__
 
-Choose a task to open a complete policy, procedure or guide in your browser. Each document includes a short overview and an editable Word copy. Use the draft privately and keep completed forms, incident details and credentials out of the public repository.
+Cybersecurity policies, SOPs and guides
+=======================================
 
-What do you need to do?
------------------------
+`40 policies <https://infosecpolicies.github.io/#policies>`__   ·   `18 SOPs <https://infosecpolicies.github.io/#sops>`__   ·   `5 guides <https://infosecpolicies.github.io/#guides>`__   ·   **Version 1.0**
+
+Build a security plan for your home or workplace. Read a document online, then download its editable Word template and adapt the checklist, responsibilities and forms to your needs.
+
+Start with a task
+-----------------
 
 .. list-table::
-   :widths: 36 49 15
+   :widths: 43 43 14
    :header-rows: 1
 
-   * - Task
+   * - I need to…
      - Read online
-     - Download
-   * - After a cyber incident at home
-     - `Home Cyber Disaster Management SOP <https://mrn3o.github.io/cybersecurity-policies-and-sops/#hsp-02>`__
-     - `Word ↓ <https://mrn3o.github.io/cybersecurity-policies-and-sops/home/sops/home-disaster.docx>`__
-   * - Set up an office security programme
-     - `Information Security Policy <https://mrn3o.github.io/cybersecurity-policies-and-sops/#pol-01>`__
-     - `Word ↓ <https://mrn3o.github.io/cybersecurity-policies-and-sops/policies/information-security.docx>`__
+     - Edit
+   * - Recover from a cyber incident at home
+     - `Home disaster recovery <https://infosecpolicies.github.io/#hsp-02>`__
+     - `Word ↓ <https://infosecpolicies.github.io/home/sops/home-disaster.docx>`__
+   * - Set security responsibilities at work
+     - `Information security <https://infosecpolicies.github.io/#pol-01>`__
+     - `Word ↓ <https://infosecpolicies.github.io/policies/information-security.docx>`__
+   * - Prepare an office audit
+     - `Office security audit <https://infosecpolicies.github.io/#sop-36>`__
+     - `Word ↓ <https://infosecpolicies.github.io/sops/cybersecurity-audit.docx>`__
    * - Protect a small business
-     - `Small Business Cybersecurity Policy <https://mrn3o.github.io/cybersecurity-policies-and-sops/#biz-02>`__
-     - `Word ↓ <https://mrn3o.github.io/cybersecurity-policies-and-sops/business/small-business.docx>`__
-   * - Run an office security audit
-     - `Cybersecurity Audit SOP for Organisations and Offices <https://mrn3o.github.io/cybersecurity-policies-and-sops/#sop-36>`__
-     - `Word ↓ <https://mrn3o.github.io/cybersecurity-policies-and-sops/sops/cybersecurity-audit.docx>`__
+     - `Small business security <https://infosecpolicies.github.io/#biz-02>`__
+     - `Word ↓ <https://infosecpolicies.github.io/business/small-business.docx>`__
    * - Respond to ransomware
-     - `Ransomware Response SOP <https://mrn3o.github.io/cybersecurity-policies-and-sops/#sop-21>`__
-     - `Word ↓ <https://mrn3o.github.io/cybersecurity-policies-and-sops/sops/ransomware-response.docx>`__
-   * - Check Indian requirements
-     - `Indian Government Cybersecurity and Data Protection Framework <https://mrn3o.github.io/cybersecurity-policies-and-sops/#ref-01>`__
-     - `Word ↓ <https://mrn3o.github.io/cybersecurity-policies-and-sops/guides/india-government-framework.docx>`__
+     - `Ransomware response <https://infosecpolicies.github.io/#sop-21>`__
+     - `Word ↓ <https://infosecpolicies.github.io/sops/ransomware-response.docx>`__
+   * - Check CERT-In audit guidance
+     - `CERT-In audit guidance <https://infosecpolicies.github.io/#ref-03>`__
+     - `Word ↓ <https://infosecpolicies.github.io/guides/india-audit-guidance.docx>`__
 
-Browse the collection
----------------------
+Browse by collection
+--------------------
 
 .. list-table::
-   :widths: 34 23 43
+   :widths: 32 51 17
    :header-rows: 1
 
-   * - Online collection
+   * - Collection
+     - Topics
      - On GitHub
-     - Start here
-   * - `Office policies (29) <https://mrn3o.github.io/cybersecurity-policies-and-sops/#toc-org-policies>`__
-     - `View summaries <policies/>`__
-     - `Information Security Policy <https://mrn3o.github.io/cybersecurity-policies-and-sops/#pol-01>`__
-   * - `Office procedures (15) <https://mrn3o.github.io/cybersecurity-policies-and-sops/#toc-org-sops>`__
-     - `View summaries <sops/>`__
-     - `Server Security and Hardening SOP <https://mrn3o.github.io/cybersecurity-policies-and-sops/#sop-13>`__
-   * - `Business policies (4) <https://mrn3o.github.io/cybersecurity-policies-and-sops/#toc-business>`__
-     - `View summaries <business/>`__
-     - `Business Cybersecurity Policy <https://mrn3o.github.io/cybersecurity-policies-and-sops/#biz-01>`__
-   * - `Household policies (7) <https://mrn3o.github.io/cybersecurity-policies-and-sops/#toc-home-policies>`__
-     - `View summaries <home/policies/>`__
-     - `Personal, Home and Family Cybersecurity Policy <https://mrn3o.github.io/cybersecurity-policies-and-sops/#hom-01>`__
-   * - `Household procedures (3) <https://mrn3o.github.io/cybersecurity-policies-and-sops/#toc-home-sops>`__
-     - `View summaries <home/sops/>`__
-     - `Home Cybersecurity Risk Analysis SOP <https://mrn3o.github.io/cybersecurity-policies-and-sops/#hsp-01>`__
-   * - `Reference guides (5) <https://mrn3o.github.io/cybersecurity-policies-and-sops/#toc-guides>`__
-     - `View summaries <guides/>`__
-     - `Indian Government Cybersecurity and Data Protection Framework <https://mrn3o.github.io/cybersecurity-policies-and-sops/#ref-01>`__
+   * - `Office policies (29) <https://infosecpolicies.github.io/#toc-org-policies>`__
+     - Access, devices, cloud services and governance
+     - `View index <policies/>`__
+   * - `Office procedures (15) <https://infosecpolicies.github.io/#toc-org-sops>`__
+     - Backups, incident response, audits and recovery
+     - `View index <sops/>`__
+   * - `Business policies (4) <https://infosecpolicies.github.io/#toc-business>`__
+     - Security for small and growing businesses
+     - `View index <business/>`__
+   * - `Household policies (7) <https://infosecpolicies.github.io/#toc-home-policies>`__
+     - Family accounts, data sharing and smart devices
+     - `View index <home/policies/>`__
+   * - `Household procedures (3) <https://infosecpolicies.github.io/#toc-home-sops>`__
+     - Household risks, security checks and recovery
+     - `View index <home/sops/>`__
+   * - `Reference guides (5) <https://infosecpolicies.github.io/#toc-guides>`__
+     - Indian cyber law, CERT-In audits and forensic logs
+     - `View index <guides/>`__
 
-Use a template
---------------
+Make it your own
+----------------
 
-1. Pick a `starter set <https://mrn3o.github.io/cybersecurity-policies-and-sops/#starter-sets>`__ or `search the library <https://mrn3o.github.io/cybersecurity-policies-and-sops/#catalogue>`__ by topic, audience or document ID.
-2. Download the Word copy. Set the scope, responsible people and review date. Check the requirements that apply to you.
-3. Test the procedure, document gaps and obtain local approval.
+1. **Choose a starting point.** Try a `home checklist <https://infosecpolicies.github.io/#set-home>`__, a `small business plan <https://infosecpolicies.github.io/#set-small>`__ or an `audit plan <https://infosecpolicies.github.io/#set-audit>`__.
+2. **Adapt a private copy.** Replace placeholders, name the people responsible and agree on a review date.
+3. **Test the steps.** Record what happened, fix any gaps and approve the revised draft.
+
+**Keep completed forms private.** Remove personal data, credentials and incident evidence from examples before contributing.
 
 Sources and reuse
 -----------------
 
-`Official sources <https://mrn3o.github.io/cybersecurity-policies-and-sops/#sources>`__  ·  `Control matrix <registers/control-matrix.csv>`__  ·  `Maintainer guide <https://mrn3o.github.io/cybersecurity-policies-and-sops/#maintenance>`__  ·  `Download master Markdown <https://mrn3o.github.io/cybersecurity-policies-and-sops/Cybersecurity_Master.md>`__  ·  `Contributing <https://mrn3o.github.io/cybersecurity-policies-and-sops/#contribute>`__
+`Adoption guide <https://infosecpolicies.github.io/#adopt>`__   ·   `Control matrix <registers/control-matrix.csv>`__   ·   `Source register <https://infosecpolicies.github.io/#sources>`__   ·   `Contribute <https://infosecpolicies.github.io/#contribute>`__
 
-© 2026 Cybersecurity Policies and SOPs contributors. Original documents and forms use `CC BY 4.0 <LICENSES/CC-BY-4.0.txt>`__. Give credit and identify changes when sharing. Scripts use the `MIT licence <LICENSES/MIT.txt>`__. DM Sans uses the `SIL Open Font License <assets/DM-Sans-OFL.txt>`__. See `licence scope <LICENSE.txt>`__.
+These drafts are starting points. Check which legal, sector and contractual requirements apply to you.
+
+© 2026 Cybersecurity Policies and SOPs contributors. Documents and forms use `CC BY 4.0 <LICENSES/CC-BY-4.0.txt>`__. `Give credit <https://infosecpolicies.github.io/#credit-example>`__ and identify changes when sharing. Scripts use the `MIT licence <LICENSES/MIT.txt>`__. DM Sans uses the `SIL Open Font License <assets/DM-Sans-OFL.txt>`__. See `licence scope <LICENSE.txt>`__.

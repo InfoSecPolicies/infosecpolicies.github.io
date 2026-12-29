@@ -32,9 +32,8 @@ from master import load, ROOT, MASTER
 
 from pathlib import Path
 import csv,base64
-SITE='https://mrn3o.github.io/cybersecurity-policies-and-sops/'
-REPO='https://github.com/MrN3O/cybersecurity-policies-and-sops'
-ARCHIVE=REPO+'/archive/refs/heads/main.zip'
+SITE='https://infosecpolicies.github.io/'
+REPO='https://github.com/InfoSecPolicies/infosecpolicies.github.io'
 CAPTIONS=dict(line.split(' ',1) for line in """POL-01 Set the scope of your security programme and assign owners for information, systems and risk decisions.
 POL-02 Define who protects digital services, responds to alerts and reports progress to leadership.
 POL-03 Decide how to score risks, choose safeguards and record who can accept the remaining risk.
@@ -106,13 +105,87 @@ GROUPS={
     'Household SOPs':('home-sops','Household procedures'),
     'Reference guides':('guides','Reference guides')}
 FEATURED=['POL-01','HSP-02','REF-03','SOP-21','BIZ-02','REF-04','HOM-07','SOP-36','REF-05','HOM-01','SOP-43','POL-07']
+GROUP_INFO={
+   'org-policies':'Access, devices, cloud services and governance',
+   'org-sops':'Backups, incident response, audits and recovery',
+   'business':'Security for small and growing businesses',
+   'home-policies':'Family accounts, data sharing and smart devices',
+   'home-sops':'Household risks, security checks and recovery',
+   'guides':'Indian cyber law, CERT-In audits and forensic logs'}
 QUICK=[
-    ('After a cyber incident at home','HSP-02'),
-    ('Set up an office security programme','POL-01'),
+    ('Recover from a cyber incident at home','HSP-02'),
+    ('Set security responsibilities at work','POL-01'),
+    ('Prepare an office audit','SOP-36'),
     ('Protect a small business','BIZ-02'),
-    ('Run an office security audit','SOP-36'),
     ('Respond to ransomware','SOP-21'),
-    ('Check Indian requirements','REF-01')]
+    ('Check CERT-In audit guidance','REF-03')]
+# Compact catalogue labels. The documents and folder indexes retain their full titles.
+CARD={k:(title,lead) for k,title,lead in (line.split('|') for line in """
+POL-01|Information security|Define the scope of your programme and assign responsibility for risks.
+POL-02|Cybersecurity|Assign responsibility for digital services, alerts and reporting.
+POL-03|Risk management|Rate security risks and decide who can accept them.
+POL-04|Asset management|Track devices, software and information from purchase to disposal.
+POL-05|Data classification|Label sensitive information and set rules for sharing it.
+POL-06|Access control|Update permissions when staff join, change roles or leave.
+POL-07|Passwords & sign-in|Set rules for passwords, multi-factor authentication and recovery.
+POL-08|Privileged access|Separate administrator accounts and review elevated permissions.
+POL-09|Acceptable use|Define how staff can use work devices and data.
+POL-10|Email & internet use|Set expectations for email, attachments and browsing.
+POL-11|Remote access & VPN|Decide who can connect remotely and which devices qualify.
+POL-12|Endpoint security|Set minimum safeguards for laptops and desktops.
+SOP-13|Server hardening|Check the server configuration before it goes live.
+POL-14|Network security|Separate sensitive systems and control network changes.
+SOP-15|Firewall changes|Review a rule request and verify the change after deployment.
+POL-16|Vulnerability management|Set priorities and deadlines for fixing reported flaws.
+SOP-17|Patch management|Test updates, deploy in stages and plan for rollback.
+SOP-18|Monitoring & logs|Choose events to track and check for gaps in logs.
+POL-19|Incident response|Define severity levels, escalation paths and decision makers.
+SOP-20|Malware response|Isolate devices and check when they can reconnect.
+SOP-21|Ransomware response|Contain the incident, preserve evidence and restore from backup.
+SOP-22|Digital evidence|Protect originals and record each transfer of evidence.
+SOP-23|Backup & restoration|Schedule backups and test recovery of critical files.
+POL-24|Disaster recovery|Set priorities and recovery targets for essential services.
+POL-25|Business continuity|Plan how essential work will continue during an outage.
+POL-26|Change management|Define when a change needs approval, testing and review.
+POL-27|Secure development|Build security checks into design, development and release.
+POL-28|Database security|Protect sensitive records and review administrator access.
+POL-29|Encryption & keys|Assign responsibility for key storage, renewal and retirement.
+POL-30|Removable media|Decide when staff can use USB drives and portable storage.
+POL-31|Cloud security|Assign responsibility for cloud settings, accounts and recovery.
+POL-32|Supplier security|Check vendor risks and agree on access and exit arrangements.
+POL-33|Personal devices & BYOD|Set rules for work data on personal phones and laptops.
+POL-34|Security awareness|Plan staff training and measure how people respond.
+SOP-35|Media sanitisation|Check retention rules and record how data was removed.
+POL-36|Office audit policy|Define audit scope, independence and reporting duties.
+SOP-36|Office security audit|Sample evidence, report findings and retest the fixes.
+SOP-37|Security assessments|Agree on written permission, scope and when to stop a test.
+POL-38|Security exceptions|Record who accepts a risk and when approval expires.
+POL-39|Physical security|Control access to premises and protect equipment.
+SOP-40|Supplier audit|Check a supplier’s controls and follow up on findings.
+SOP-41|Incident coordination|Record the first report and coordinate the response.
+BIZ-01|Business security|Set baseline controls for customers, staff and operations.
+BIZ-02|Small business security|Protect payments, customer accounts and backups with a small team.
+BIZ-03|Medium business security|Coordinate security across departments and locations.
+BIZ-04|Business data sharing|Decide what to share, with whom and for how long.
+SOP-42|Office risk analysis|Assess threats to office systems and prioritise action.
+SOP-43|Office disaster recovery|Restore priority services and check that work can resume.
+HOM-01|Family security|Protect shared accounts, phones and household devices.
+HOM-02|Smart home & IoT|Secure the router and manage connected devices.
+HOM-03|Teen safety|Agree on privacy settings and when to ask for help.
+HOM-04|Support for older users|Help a trusted person recognise scams and request support.
+HOM-05|Family data sharing|Decide how to share photos, documents and personal details.
+HOM-06|Social media safety|Manage account privacy and handle suspicious messages.
+HOM-07|Home audit policy|Agree on what to review at home and how often.
+HSP-01|Home risk analysis|Identify household risks and choose which to address first.
+HSP-02|Home disaster recovery|Recover household accounts, devices and files after an incident.
+HSP-03|Home security audit|Check devices, accounts and backups with your household.
+REF-01|India’s cyber framework|Find the Indian cybersecurity and data protection rules to review.
+REF-02|Cyber law for users|Understand reporting options and user rights in India.
+REF-03|CERT-In audit guidance|Turn audit guidance into questions and requests for evidence.
+REF-04|Windows forensic logs|Enable event logging and verify exported records.
+REF-05|Linux forensic logs|Preserve journal and audit records for forensic review.
+""".strip().splitlines())}
+
 def rstlink(label,dest):
     return chr(96)+label+' <'+dest+'>'+chr(96)+'__'
 def heading(t,mark='-'):
@@ -129,29 +202,37 @@ def write_readmes(docs,version):
         return rstlink('Word ↓',SITE+docs[k]['word'])
     def save(directory,chunks):
         (ROOT/directory/'README.rst').write_bytes(('\n\n'.join(chunks).strip()+'\n').encode())
-    cover='.. image:: assets/cover.png\n   :alt: Cybersecurity policies, SOPs and guides. Browse all 63 documents.\n   :target: '+SITE
+    cover='.. image:: assets/cover.png\n   :alt: InfoSecPolicies. Open the cybersecurity library.\n   :target: '+SITE
+    def nav(items):
+        return '   ·   '.join(items)
+    counts={t:sum(1 for d in docs.values() if d['type']==t) for t in ('Policy','SOP','Guide')}
+    totals=nav([view('policies',f"{counts['Policy']} policies"),view('sops',f"{counts['SOP']} SOPs"),view('guides',f"{counts['Guide']} guides"),'**Version '+version+'**'])
     landing=[cover,
-        '**Version '+version+'**   ·   '+view('catalogue','Read online')+'   ·   '+rstlink('Download all 63 templates',ARCHIVE)+'   ·   '+view('starter-sets','Starter sets')+'   ·   '+view('reuse','How to give credit'),
-        'Choose a task to open a complete policy, procedure or guide in your browser. Each document includes a short overview and an editable Word copy. Use the draft privately and keep completed forms, incident details and credentials out of the public repository.',
-        heading('What do you need to do?'),
-        table(['Task','Read online','Download'],[[label,view(k,docs[k]['title']),word(k)] for label,k in QUICK],'36 49 15'),
-        heading('Browse the collection')]
+        nav([rstlink('Explore the library ↗',SITE),view('starter-sets','Starter sets'),view('sources','Sources'),view('reuse','Reuse & attribution')]),
+        heading('Cybersecurity policies, SOPs and guides','='),
+        totals,
+        'Build a security plan for your home or workplace. Read a document online, then download its editable Word template and adapt the checklist, responsibilities and forms to your needs.',
+        heading('Start with a task'),
+        table(['I need to…','Read online','Edit'],[[label,view(k,CARD[k][0]),word(k)] for label,k in QUICK],'43 43 14'),
+        heading('Browse by collection')]
     rows=[]
     for audience,(slug,label) in GROUPS.items():
         ks=sorted(k for k,d in docs.items() if d['audience']==audience)
         folder=Path(docs[ks[0]]['word']).parent
-        rows.append([view('toc-'+slug,label+' ('+str(len(ks))+')'),rstlink('View summaries',folder.as_posix()+'/'),view(ks[0],docs[ks[0]]['title'])])
-        page=[heading(label,'='),view('toc-'+slug,'Browse online')+'   ·   '+view('starter-sets','Starter sets')+'   ·   '+rstlink('Back to the repository',REPO),
-           'Select a title to read the full text online. Choose Word to download the editable draft.',
-           table(['Read online','What you can do','Download'],[[view(k,k+' · '+docs[k]['title']),CAPTIONS[k],word(k)]for k in ks],'35 51 14'),
-           'Version '+version+' · © 2026 Cybersecurity Policies and SOPs contributors · '+view('reuse','CC BY 4.0')]
+        rows.append([view('toc-'+slug,label+' ('+str(len(ks))+')'),GROUP_INFO[slug],rstlink('View index',folder.as_posix()+'/')])
+        page=[heading(label,'='),nav([view('toc-'+slug,'Browse online ↗'),rstlink('All collections',REPO+'#readme'),view('starter-sets','Starter sets')]),
+           GROUP_INFO[slug]+'. Select a title to read it or choose **Word** for an editable copy.',
+           table(['Read online','What you can do','Edit'],[[view(k,k+' · '+docs[k]['title']),CAPTIONS[k],word(k)]for k in ks],'35 51 14'),
+           nav(['Version '+version,'© 2026 Cybersecurity Policies and SOPs contributors',view('reuse','CC BY 4.0')])]
         save(folder,page)
-    landing +=[table(['Online collection','On GitHub','Start here'],rows,'34 23 43'),
-        heading('Use a template'),
-        '1. Pick a '+view('starter-sets','starter set')+' or '+view('catalogue','search the library')+' by topic, audience or document ID.\n2. Download the Word copy. Set the scope, responsible people and review date. Check the requirements that apply to you.\n3. Test the procedure, document gaps and obtain local approval.',
+    landing +=[table(['Collection','Topics','On GitHub'],rows,'32 51 17'),
+        heading('Make it your own'),
+        '1. **Choose a starting point.** Try a '+view('set-home','home checklist')+', a '+view('set-small','small business plan')+' or an '+view('set-audit','audit plan')+'.\n2. **Adapt a private copy.** Replace placeholders, name the people responsible and agree on a review date.\n3. **Test the steps.** Record what happened, fix any gaps and approve the revised draft.',
+        '**Keep completed forms private.** Remove personal data, credentials and incident evidence from examples before contributing.',
         heading('Sources and reuse'),
-        view('sources','Official sources')+'  ·  '+rstlink('Control matrix','registers/control-matrix.csv')+'  ·  '+view('maintenance','Maintainer guide')+'  ·  '+rstlink('Download master Markdown',SITE+'Cybersecurity_Master.md')+'  ·  '+view('contribute','Contributing'),
-        '© 2026 Cybersecurity Policies and SOPs contributors. Original documents and forms use '+rstlink('CC BY 4.0','LICENSES/CC-BY-4.0.txt')+'. Give credit and identify changes when sharing. Scripts use the '+rstlink('MIT licence','LICENSES/MIT.txt')+'. DM Sans uses the '+rstlink('SIL Open Font License','assets/DM-Sans-OFL.txt')+'. See '+rstlink('licence scope','LICENSE.txt')+'.']
+        nav([view('adopt','Adoption guide'),rstlink('Control matrix','registers/control-matrix.csv'),view('sources','Source register'),view('contribute','Contribute')]),
+        'These drafts are starting points. Check which legal, sector and contractual requirements apply to you.',
+        '© 2026 Cybersecurity Policies and SOPs contributors. Documents and forms use '+rstlink('CC BY 4.0','LICENSES/CC-BY-4.0.txt')+'. '+view('credit-example','Give credit')+' and identify changes when sharing. Scripts use the '+rstlink('MIT licence','LICENSES/MIT.txt')+'. DM Sans uses the '+rstlink('SIL Open Font License','assets/DM-Sans-OFL.txt')+'. See '+rstlink('licence scope','LICENSE.txt')+'.']
     save(Path('.'),landing)
 
 def generate():
@@ -174,7 +255,7 @@ def generate():
     if not edition:
         raise ValueError('Missing master document version')
     edition=edition.group(1)
-    if set(keys)!=set(CAPTIONS):
+    if set(keys)!=set(CAPTIONS) or set(keys)!=set(CARD):
         raise ValueError('Update the summaries when adding or removing an ID.')
     write_readmes(records,edition)
     cards,articles,shortcuts=[],[],[]
@@ -204,8 +285,8 @@ def generate():
         focus='homes' if slug.startswith('home') else 'office' if slug.startswith('org') else slug
         cards.append(f'''<article class="card" data-key="{key}" data-group="{slug}" data-focus="{focus}" data-kind="{kind}">
 <div class="cardtop">{pill(k)}{bookmark(k)}</div>
-<h3><a href="#{key}">{title}</a></h3>
-<p>{summary}</p>
+<h3><a href="#{key}" title="{title}">{esc(CARD[k][0])}</a></h3>
+<p>{esc(CARD[k][1])}</p>
 <div class="actions"><a class="read" href="#{key}" aria-label="Read {title}">Read online {icon('arrow')}</a>{download(k)}</div></article>''')
     for pos,k in enumerate(keys):
         key=k.lower()
@@ -263,11 +344,18 @@ def generate():
     for a,name,info in audience_specs:
         body=''.join('<li><a href="#'+k.lower()+'"><span class="code">'+k+'</span>'+esc(records[k]['title'])+'</a></li>' for k in sets[a])
         shortcuts.append(f'<details class="set" id="set-{a}"><summary><b>{name}</b><span>{info}</span></summary><ol>{body}</ol></details>')
-    admin=wrap(groups[-1]).replace('<h2>Appendices</h2>','<h1>Resources</h1>')
+    # One task per view. Preserve shared anchors without mixing admin notes into reader pages.
+    admin=[]
+    parts=re.split(r'<div id="((?!credit-example)[a-z0-9-]+)"></div>',wrap(groups[-1]))
+    for name,section in zip(parts[1::2],parts[2::2]):
+        section=section.strip()
+        section=re.sub('<h3>(.*?)</h3>',r'<h1>\1</h1>',section,count=1)
+        admin.append(f'<section class="resource" id="{name}"><div class="crumb"><a href="#overview">← Library</a></div><div class="prose">{section}</div></section>')
+    admin='\n'.join(admin)
     def asset(fn):
         return base64.b64encode((ROOT/'assets'/fn).read_bytes()).decode()
     substitutions={'@@VERSION@@':edition,'@@MIT@@':(ROOT/'LICENSES/MIT.txt').read_text(encoding='utf-8').strip(),
-    '@@DIGEST@@':hashlib.sha256(MASTER.read_bytes()).hexdigest(),'@@REPO@@':REPO,'@@SITE@@':SITE,'@@ARCHIVE@@':ARCHIVE,
+    '@@DIGEST@@':hashlib.sha256(MASTER.read_bytes()).hexdigest(),'@@REPO@@':REPO,'@@SITE@@':SITE,
     '@@ART@@':asset('library.svg'),'@@REGULAR@@':asset('DMSans_400Regular.ttf'),'@@BOLD@@':asset('DMSans_700Bold.ttf'),
     '@@OFL@@':(ROOT/'assets/DM-Sans-OFL.txt').read_text(encoding='utf-8'),
     '@@CARDS@@':'\n'.join(cards),'@@ARTICLES@@':'\n'.join(articles),'@@SETS@@':'\n'.join(shortcuts),'@@ADMIN@@':admin,
@@ -286,9 +374,18 @@ TEMPLATE = r"""<!doctype html>
 <meta name="description" content="Read and adapt 63 cybersecurity policies, incident procedures and reference guides for households, businesses and security teams. Free Word downloads and Indian guidance.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#5b46d6">
-<title>Cybersecurity policies, SOPs &amp; guides</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235442db'/%3E%3Cpath d='m6 7 10 5 10-5v15l-10 5-10-5z' fill='white'/%3E%3Cpath d='M16 12v15' stroke='%235442db' stroke-width='2'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#060f1d">
+<title>Cybersecurity library · InfoSecPolicies</title>
+<link rel="canonical" href="@@SITE@@">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="InfoSecPolicies">
+<meta property="og:title" content="Cybersecurity library · InfoSecPolicies">
+<meta property="og:description" content="Explore 40 policies, 18 procedures and 5 practical guides. Read online or edit a Word template.">
+<meta property="og:image" content="@@SITE@@assets/social.png">
+<meta property="og:image:alt" content="Information Security Policies with the cyan owl emblem">
+<meta property="og:url" content="@@SITE@@">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23061322'/%3E%3Cpath fill='%231eeaff' d='M2 4l18 10L38 4l-5 11 2 5-3 9-12 9L8 29l-3-9 2-5zm8 12 3 10 7 8 7-8 3-10-10 6Z' fill-rule='evenodd'/%3E%3C/svg%3E">
 <!-- Document text and illustration © 2026 Cybersecurity Policies and SOPs contributors. CC BY 4.0.
 @@MIT@@
 DM Sans
@@ -296,15 +393,15 @@ DM Sans
 -->
 <style>@font-face{font-family:DM;src:url(data:font/ttf;base64,@@REGULAR@@) format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:DM;src:url(data:font/ttf;base64,@@BOLD@@) format("truetype");font-weight:700;font-display:swap}
-:root{--ink:#18192e;--soft:#54576b;--violet:#5542d9;--purple:#5946db;--paper:#fff;--wash:#f8f9fd;--edge:#e2e3ec;--tint:#efedff;--hover:#cbc5fc;--top:75px;--sop:#087361;--mint:#def6ed;--honey:#fff1d9;--guide:#945512;--hero:#f3f2ff;--shade:#24125c0a;color-scheme:light;scroll-padding-top:calc(var(--top) + 18px)}
-:root[data-mode=dark]{--ink:#f4f3ff;--soft:#bbbdd0;--violet:#bdb4ff;--purple:#ad9fff;--paper:#1d2033;--wash:#131523;--edge:#35374f;--tint:#383359;--hover:#776cc5;--sop:#75e5c0;--mint:#153e39;--honey:#493323;--guide:#ffca7c;--hero:#242043;--shade:#09061929;color-scheme:dark}
+:root{--ink:#14273e;--soft:#53647a;--link:#00698b;--purple:#1287ba;--paper:#fff;--wash:#f3f7fb;--edge:#d8e2ec;--tint:#e5f5fb;--hover:#6cb9d3;--top:68px;--sop:#00694e;--mint:#ddf8ee;--honey:#fff1d7;--guide:#884800;--shade:#0d2d4c07;--policy:#394fc5;--periwinkle:#ecf0ff;--active:#0c2941;--onactive:#fff;--cyan:#38e5fb;color-scheme:light;scroll-padding-top:calc(var(--top) + 15px)}
+:root[data-mode=dark]{--ink:#f0f6ff;--soft:#a8bbd1;--link:#46deff;--purple:#34dcff;--paper:#0e1c2d;--wash:#07111f;--edge:#21344a;--tint:#123449;--hover:#2f8aa7;--sop:#55ebc4;--mint:#0d3736;--honey:#3a2b1b;--guide:#ffc275;--shade:#030e1c29;--policy:#adbfff;--periwinkle:#1f2e51;--active:#57e4fa;--onactive:#042035;color-scheme:dark}
 *{box-sizing:border-box}
 body{font:16px/1.55 DM,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--wash);margin:0;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.14}a{color:var(--violet);text-underline-offset:3px;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.14}a{color:var(--link);text-underline-offset:3px;text-decoration:none}a:hover{text-decoration:underline}
 button,select,input{background:transparent;border:none;font:inherit;color:inherit;border-radius:0;margin:0;padding:0}button,select,summary{cursor:pointer}a,button,summary{-webkit-tap-highlight-color:transparent}
-[hidden]{display:none!important}::selection{background:#d7d1ff;color:#151222}
+[hidden]{display:none!important}::selection{background:#96eeff;color:#151222}
 :focus-visible{outline:3px solid var(--purple);outline-offset:3px}main:focus{outline:none}
-.wrap{width:min(1160px,90vw);margin:auto}.symbols{position:absolute;width:0;height:0}
+.wrap{width:min(1570px,92vw);margin:auto}.symbols{position:absolute;width:0;height:0}
 .i{width:19px;height:19px;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none;vertical-align:middle}
 .skip{position:fixed;left:12px;top:-130px;background:white;z-index:10;padding:10px}.skip:focus{top:12px}
 .mast{position:sticky;top:0;z-index:6;background:var(--paper);border-bottom:1px solid var(--edge)}
@@ -313,52 +410,60 @@ button,select,input{background:transparent;border:none;font:inherit;color:inheri
 .brand{gap:10px;font-size:21px;letter-spacing:-.95px;font-weight:700;color:var(--ink);white-space:nowrap}.brand svg{width:33px}
 .brand:hover,.btn:hover,.navbar a:hover,.card h3 a:hover,.actions a:hover{text-decoration:none}
 .navbar nav{gap:32px;margin-left:auto}.navbar nav a{font-size:15px;gap:6px;color:var(--soft);font-weight:700}
-.navbar nav a[aria-current],.navbar nav a:hover,.mini:hover,.actions a:hover,.card h3 a:hover{color:var(--violet)}
+.navbar nav a[aria-current],.navbar nav a:hover,.mini:hover,.actions a:hover,.card h3 a:hover{color:var(--link)}
 .navbar nav a .i{width:16px}#count:empty{display:none}#count{padding:2px 6px;font-size:12px;background:var(--tint);border-radius:6px}
 .utils{gap:17px;border-left:1px solid var(--edge);padding-left:17px}
 .mini{width:35px;height:35px;justify-content:center;border-radius:8px;color:var(--soft)}
 .mini:hover{background:var(--tint)}
 .btn{font-size:14px;font-weight:700;line-height:1.3;gap:8px;border-radius:10px;border:1px solid var(--edge);justify-content:center;padding:12px 17px;background:var(--paper);color:var(--ink);box-shadow:0 2px 3px var(--shade)}
-.btn .i{width:17px;height:17px}.btn:hover{border-color:var(--hover);background:var(--tint);color:var(--violet)}
-.primary,.utils .btn{background:#5846dd;color:#fff;border-color:transparent}.primary:hover,.utils .btn:hover{background:#4830c6;color:#fff}.zip-label{display:none}
-.intro{overflow:hidden;background:linear-gradient(103deg,var(--paper) 0%,var(--hero) 90%);border-bottom:1px solid var(--edge)}
-.hero{display:flex;align-items:center;justify-content:space-between;min-height:355px;position:relative}
-.copy{padding:48px 0 50px;width:59%;position:relative;z-index:1}
-.hero h1{font-size:clamp(40px,4.65vw,63px);font-weight:700;letter-spacing:-.064em;line-height:1.035}
-.hero em{font-style:normal;color:var(--violet)}
-.hero p{margin:18px 0 26px;font-size:clamp(16px,1.32vw,18px);color:var(--soft);letter-spacing:-.02em}
-.art{width:43%;height:auto;position:absolute;right:-.6%;max-height:99%;object-fit:contain}
-.search{background:var(--paper);width:min(98%,574px);border:1px solid var(--hover);border-radius:14px;padding:0 15px 0 19px;height:59px;gap:12px;box-shadow:0 4px 6px #31226906,0 10px 24px #39238b0b;color:var(--soft)}
-.search:focus-within{border-color:var(--purple);box-shadow:0 0 0 4px var(--tint)}
-.search .i{width:22px;height:22px}.search input{width:100%;min-width:0;color:var(--ink);outline:none}.search input::placeholder{color:var(--soft);opacity:.93}kbd{border:1px solid var(--edge);background:var(--wash);border-radius:6px;padding:1px 8px;font:14px/22px monospace}
+.btn .i{width:17px;height:17px}.btn:hover{border-color:var(--hover);background:var(--tint);color:var(--link)}
+.primary{background:var(--active);color:var(--onactive);border-color:transparent}
+.primary:hover{background:var(--link);color:var(--paper)}
+.mast{background:#060f1d;border-color:#173149;color:#eef6ff;--link:var(--cyan);--soft:#b6c9e0;--edge:#23384c;--tint:#142f46}
+.brand{color:inherit;font-size:23px;letter-spacing:-1px}.brand b{color:var(--cyan)}.brand svg{width:37px}
+.navbar nav,.navbar nav a{height:100%}.navbar nav a[aria-current]{box-shadow:inset 0 -2px var(--cyan)}
+.navbar nav a{font-size:14px}.navbar nav{gap:34px}
+.intro{overflow:hidden;background:linear-gradient(102deg,#071528 2%,#071b33 44%,#05213d 76%,#061b32);border-bottom:1px solid var(--edge);position:relative}
+.intro:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071528 2%,transparent 76%),linear-gradient(#37b9ff10 1px,transparent 1px) center/42px 42px,linear-gradient(90deg,#37b9ff10 1px,transparent 1px) center/42px 42px;pointer-events:none}
+.hero{display:flex;align-items:center;position:relative;min-height:clamp(264px,19.5vw,317px)}
+.copy{padding:42px 0;width:60%;position:relative;z-index:1}
+.hero h1{font-size:clamp(42px,4.25vw,70px);font-weight:700;color:#f5f9ff;letter-spacing:-.062em;line-height:1.04}
+.hero em{font-style:normal;color:var(--cyan)}
+.hero p{margin:12px 0 25px;font-size:clamp(16px,1.24vw,19px);color:#b5c9df;letter-spacing:-.012em}
+.art{mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent);width:62%;height:100%;position:absolute;right:-7%;object-fit:contain;pointer-events:none}
+.search{background:#0c223b;width:min(83%,615px);border:1px solid #375874;border-radius:12px;padding:0 14px 0 18px;height:54px;gap:13px;color:#b4c8dc;box-shadow:0 5px 15px #0002}
+.search:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px #20efff2b}
+.search .i{width:21px;height:21px;color:var(--cyan)}
+.search input{width:100%;min-width:0;color:#f5faff;outline:none;color-scheme:dark}
+.search input::placeholder{color:#b0c6dd;opacity:1}
+kbd{border:1px solid #385672;background:#142d45;border-radius:6px;padding:1px 8px;font:14px/22px monospace}
+#pages{max-width:1180px}
 .route{display:block;height:0}
-#catalogue{padding:29px 0 35px;min-height:56vh}
-.toolbar{flex-wrap:wrap;gap:16px;justify-content:space-between;margin-bottom:23px}
+#catalogue{padding:24px 0 20px;min-height:56vh}
+.toolbar{flex-wrap:wrap;gap:16px;justify-content:space-between;margin-bottom:19px}
 #tabs{display:flex;align-items:center;gap:6px}#tabs button{color:var(--soft);font-size:15px;font-weight:700;display:flex;gap:8px;align-items:center;border-radius:10px;height:41px;padding:0 14px}
 #tabs span{font-size:12px;font-variant-numeric:tabular-nums;line-height:20px;border-radius:6px;background:var(--edge);padding:0 6px}
-#tabs button:hover{background:var(--tint);color:var(--violet)}
-#tabs button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
-#tabs button[aria-pressed=true] span{background:color-mix(in srgb,var(--paper) 20%,transparent)}
+#tabs button:hover{background:var(--tint);color:var(--link)}
 .controls{gap:14px}.toggle,.filter{border:1px solid var(--edge);border-radius:10px;padding:3px;background:var(--paper);height:42px}
-.toggle button{border-radius:7px;color:var(--soft);height:34px;width:37px}.toggle [aria-pressed=true]{background:var(--tint);color:var(--violet)}
+.toggle button{border-radius:7px;color:var(--soft);height:34px;width:37px}.toggle [aria-pressed=true]{background:var(--tint);color:var(--link)}
 .toggle .i{height:18px;width:18px}
 .filter{font-size:14px;padding:0 11px;position:relative}.filter .i{position:absolute;left:13px;width:17px;pointer-events:none}
 select{font-weight:700;font-size:14px;height:38px;padding:0 1px 0 26px;max-width:195px}option{background:var(--paper);color:var(--ink)}
-.resultline{justify-content:space-between;gap:15px;color:var(--soft);font-size:15px;margin:0 1px 16px}#clear{color:var(--violet);font-weight:700}
-#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
-.card{display:flex;flex-direction:column;padding:20px 22px 18px;border-radius:17px;border:1px solid var(--edge);background:var(--paper);box-shadow:0 3px 7px var(--shade);transition:border-color .16s,transform .16s,box-shadow .16s}
-.card:hover,.card:focus-within{border-color:var(--hover);transform:translateY(-2px);box-shadow:0 9px 25px #30226710}
-.cardtop{gap:10px}.pill{gap:5px;font-size:12px;letter-spacing:.005em;border-radius:7px;padding:5px 9px;line-height:18px;font-weight:700;background:var(--pill)}
-.Policy{--pill:var(--tint);color:var(--violet)}.SOP{--pill:var(--mint);color:var(--sop)}.Guide{--pill:var(--honey);color:var(--guide)}
+.resultline{justify-content:space-between;gap:15px;color:var(--soft);font-size:15px;margin:0 1px 16px}#clear{color:var(--link);font-weight:700}
+#cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.05vw,19px)}
+.card{display:flex;flex-direction:column;padding:13px clamp(14px,1.18vw,21px) 10px;border-radius:14px;min-width:0;border:1px solid var(--edge);background:var(--paper);box-shadow:0 3px 7px var(--shade);transition:border-color .16s,transform .16s,box-shadow .16s}
+.card:hover,.card:focus-within{border-color:var(--hover);transform:translateY(-2px);box-shadow:0 8px 24px #00142817}
+.cardtop{gap:10px}.pill{gap:5px;font-size:12px;letter-spacing:.005em;border-radius:7px;padding:4px 8px;line-height:18px;font-weight:700;background:var(--pill)}
+.Policy{--pill:var(--periwinkle);color:var(--policy)}.SOP{--pill:var(--mint);color:var(--sop)}.Guide{--pill:var(--honey);color:var(--guide)}
 .pill .i{width:15px;height:15px;stroke-width:2}
 .code{font:12px/1.2 "SFMono-Regular",Consolas,monospace;letter-spacing:.025em;color:var(--soft)}
 .fav{margin-left:auto;margin-right:-6px}.fav .i{width:20px;height:20px;stroke-width:1.7}.fav[aria-pressed=true] .i{fill:var(--purple);color:var(--purple)}
-.card h3{font-size:21px;letter-spacing:-.036em;line-height:1.19;margin:16px 0 9px}
+.card h3{font-size:clamp(17px,1.3vw,21px);letter-spacing:-.034em;line-height:1.2;margin:12px 0 7px}
 .card h3 a{color:var(--ink)}
-.card p{font-size:15px;line-height:1.5;color:var(--soft);margin-bottom:21px}
-.actions{justify-content:space-between;gap:10px;margin-top:auto;border-top:1px solid var(--edge);padding-top:15px}
-.actions a{font-size:14px;font-weight:700;gap:6px}.actions .i{width:17px;height:17px}.word{color:var(--soft)}.actions .word:hover,.actions .read:hover{text-decoration:underline}
-#cards.list{grid-template-columns:1fr;gap:12px}.list .card{display:grid;gap:3px 20px;grid-template-columns:158px minmax(0,1fr) 211px;align-items:center}
+.card p{font-size:clamp(14px,.97vw,15px);line-height:1.46;color:var(--soft);margin-bottom:18px}
+.actions{justify-content:space-between;gap:10px;margin-top:auto;border-top:1px solid var(--edge);padding-top:8px}
+.actions a{font-size:clamp(13px,.93vw,14px);font-weight:700;gap:5px}.actions .i{width:17px;height:17px}.word{color:var(--soft)}.actions .word:hover,.actions .read:hover{text-decoration:underline}
+#cards.list{grid-template-columns:1fr;gap:12px}.list .card{display:grid;gap:3px 20px;grid-template-columns:186px minmax(0,1fr) 211px;align-items:center}
 .list .cardtop{grid-row:1/3;flex-wrap:wrap}.list .card h3,.list .card p{margin:0}.list .card h3{font-size:19px}.list .card p{grid-column:2}
 .list .actions{grid-column:3;grid-row:1/3;border:0;margin:auto 0;padding:0}
 .empty,.more{margin:30px auto;text-align:center}.more .btn{margin:auto;min-width:216px}.empty p,#saved p,.resource>p{margin:12px 0 24px;color:var(--soft)}
@@ -379,7 +484,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:10px 20px}footer a{font-weight:700;co
 .outline{position:sticky;top:calc(var(--top) + 22px);max-height:calc(100vh - var(--top) - 40px);overflow:auto;scrollbar-width:thin;font-size:14px}
 .outline summary{font-size:16px;font-weight:700;margin-bottom:9px}
 .outline a{display:block;color:var(--soft);line-height:1.38;padding:7px 13px;border-left:2px solid var(--edge)}
-.outline a:hover,.outline a[aria-current]{background:var(--tint);border-color:var(--violet);color:var(--violet);text-decoration:none}
+.outline a:hover,.outline a[aria-current]{background:var(--tint);border-color:var(--link);color:var(--link);text-decoration:none}
 .prose{min-width:0;line-height:1.7;overflow-wrap:anywhere;padding:clamp(20px,3vw,40px);background:var(--paper);border-radius:18px;border:1px solid var(--edge)}
 .prose>:first-child{margin-top:0}.prose p,.prose blockquote{margin:1em 0}.prose a{text-decoration:underline}.prose a:hover{text-decoration-thickness:2px}
 .prose h2,.prose h3,.prose h4,.prose h5{margin:1.7em 0 .65em;letter-spacing:-.032em;line-height:1.25;text-wrap:balance}
@@ -392,36 +497,72 @@ pre{padding:16px;border-radius:10px;background:#17182b;color:#eeeefe;overflow:au
 hr{border:0;border-top:1px solid var(--edge)}
 .after{margin-top:40px;justify-content:space-between;gap:12px}.resource{max-width:900px;margin:auto}
 .set{padding:19px 22px;border:1px solid var(--edge);background:var(--paper);margin:10px 0;border-radius:13px}
-.set summary{position:relative;list-style:none;padding-right:32px}.set summary::-webkit-details-marker{display:none}.set summary:after{content:"+";position:absolute;right:0;top:2px;color:var(--violet);font-size:24px}.set[open] summary:after{content:"−"}
+.set summary{position:relative;list-style:none;padding-right:32px}.set summary::-webkit-details-marker{display:none}.set summary:after{content:"+";position:absolute;right:0;top:2px;color:var(--link);font-size:24px}.set[open] summary:after{content:"−"}
 .set b{font-size:19px;letter-spacing:-.025em}.set span{display:block;color:var(--soft)}.set li{padding:6px 0}.set li span{display:inline-block;min-width:68px}
 @media(max-width:1020px){
- .navbar nav{gap:18px}.utils{gap:9px;padding-left:10px}.navbar{gap:15px}.brand{font-size:19px}.brand svg{width:29px}#cards{grid-template-columns:repeat(2,minmax(0,1fr))}
- .hero{min-height:300px}.copy{padding:34px 0}.hero p{max-width:445px}
+ .navbar nav{gap:18px}.utils{gap:9px;padding-left:10px}.navbar{gap:15px}.brand{font-size:19px}.brand svg{width:29px}
+ 
  .reading{grid-template-columns:205px minmax(0,1fr);gap:20px}
  #tabs button{padding:0 10px}.list .card{grid-template-columns:minmax(0,1fr) 185px}.list .cardtop{grid-row:1;grid-column:1/-1}.list .card p{grid-column:1}.list .actions{grid-column:2;grid-row:2/4}
 }
 @media(max-width:850px){
- :root{--top:105px}.navbar{display:grid;grid-template-columns:1fr auto;grid-template-rows:60px 45px;gap:0}
- .navbar nav{grid-column:1/-1;grid-row:2;align-self:stretch;justify-content:center;gap:38px}
- .navbar nav a{font-size:14px}.navbar nav{margin:0}.navbar nav a[aria-current]{box-shadow:inset 0 -2px var(--violet)}
- .utils{border:0;padding:0}.utils .btn{padding:9px 13px}.hero h1{font-size:clamp(32px,4.8vw,41px)}
  .reading{display:block}.outline{position:static;background:var(--paper);border-radius:12px;padding:15px 18px;max-height:295px;border:1px solid var(--edge);margin-bottom:15px}.outline summary{margin:0}.outline nav{margin-top:10px}
- .toolbar{gap:14px}.controls{width:100%;justify-content:space-between}.hero p{margin:14px 0 18px}.search{height:53px}
 }
-@media(max-width:650px){
- .wrap{width:91vw}.hero{display:block;min-height:0}.copy{width:100%;padding:30px 0 25px}
- .hero h1{font-size:clamp(29px,7vw,42px);letter-spacing:-.055em}.hero p{font-size:15px;width:73%;line-height:1.45;margin:12px 0 21px}
- .art{width:33%;top:30%;right:-3.4%}.search{width:100%;font-size:16px;height:50px;gap:10px;padding-left:14px}.search kbd,.utils .btn span:not(.zip-label){display:none}.zip-label{display:inline}
- .brand{font-size:17px;gap:6px;letter-spacing:-.6px}.brand svg{width:26px}.utils{gap:6px}.utils .btn{padding:8px 11px;font-size:13px;gap:5px}.navbar nav{gap:27px}
- #catalogue{padding-top:21px}#tabs{gap:1px;width:100%;justify-content:space-between}#tabs button{padding:0 6px;gap:4px;font-size:13px;height:36px}#tabs span{font-size:11px;padding:0 4px}
- #cards{grid-template-columns:1fr;gap:14px}.toolbar{margin-bottom:15px}.card{padding:15px 18px 17px}.card h3{margin-top:11px;font-size:20px}
+.card h3{overflow-wrap:anywhere;text-wrap:pretty}
+.card h3 a:hover{text-decoration:underline}
+.actions a{min-height:32px}
+.actions a.read{color:var(--link)}.actions a.word{gap:5px}
+.word .i{width:15px}
+#tabs button[aria-pressed=true]{color:var(--onactive);background:var(--active)}
+#tabs button[aria-pressed=true] span{background:color-mix(in srgb,var(--onactive) 12%,transparent)}
+.cardtop{gap:8px}
+.navbar :focus-visible,.intro :focus-visible{outline-color:var(--cyan)}
+.resource h1,.articlehead h1,.prose,.set{overflow-wrap:anywhere}
+.prose h1{font-size:clamp(29px,3vw,41px)}
+a:hover{text-underline-offset:4px}
+html:not(.js) :is(.toggle,.toolbar,.search,.more,.mini,.print,.share,#nav-saved){display:none}
+html:not(.js) #pages .doc:not(:target):not(:has(:target)),html:not(.js) #pages .resource:not(:target):not(:has(:target)){display:none}
+@media(max-width:1199px){
+ #cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .copy{padding:34px 0}.hero{min-height:240px}.art{width:62%;right:-8%}
+}
+@media(max-width:979px){
+ #cards{grid-template-columns:repeat(3,minmax(0,1fr))}.search{width:92%}.hero p{max-width:305px}
+}
+@media(max-width:820px){
+ #tabs button{padding:0 7px;gap:5px;font-size:14px}
+ .toolbar{gap:10px;margin-bottom:16px}.controls{gap:8px}.filter{padding-inline:8px}.hero h1{font-size:4.9vw}
+}
+@media(max-width:744px){
+ #cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .toolbar{gap:12px}.controls{width:100%;justify-content:space-between}
+ #tabs{width:100%;justify-content:space-between}#tabs button{padding:0 10px}
+ .copy{padding:26px 0}.hero{min-height:0}.navbar nav{gap:16px}.navbar,.utils{gap:10px}.utils{padding-left:8px}
+ .hero p{margin:9px 0 18px;max-width:270px;font-size:15px}
+ .search{height:49px;width:100%;font-size:16px;gap:9px;padding-left:13px}.search kbd{display:none}
  .list .card{display:flex;flex-direction:column;align-items:stretch;padding:10px 14px}.list .card p{display:none}.list .card h3{margin:4px 0 8px;font-size:17px}.list .actions{margin:0;padding:0}.list .actions a{font-size:13px}
- .articlehead>p{font-size:17px}.articlehead h1,.resource h1{font-size:33px}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:19px 0 14px}.buttons .btn{font-size:13px;padding:10px 6px;gap:5px;min-height:44px}
+}
+@media(max-width:608px){
+ :root{--top:94px}
+ .navbar{display:grid;grid-template-columns:1fr auto;grid-template-rows:52px 42px;gap:0}
+ .navbar nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:10px;margin:0;padding:0 3px}
+ .navbar nav a{font-size:14px}.brand{font-size:20px;gap:7px}.brand svg{width:31px}
+ .utils{padding:0;border:0}
+ .wrap{width:91%}.copy{width:100%;padding:22px 0}
+ .hero h1{font-size:clamp(31px,8.4vw,40px);max-width:63%}
+ .hero p{font-size:14px;line-height:1.45;max-width:62%;margin:10px 0 17px}
+ .art{height:auto;width:100%;top:6%;right:-33%}
+ #catalogue{padding-top:17px}#tabs{gap:1px}#tabs button{padding:0 6px;gap:4px;font-size:13px;height:37px}#tabs span{font-size:11px;padding:0 4px}
+ .articlehead>p{font-size:17px}.articlehead h1,.resource h1{font-size:31px}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:19px 0 14px}.buttons .btn{font-size:13px;padding:10px 6px;gap:5px;min-height:44px}
  .prose{padding:18px 15px}.prose h2{font-size:22px}td,th{padding:9px;min-width:7.1rem}.crumb{margin-bottom:17px}
  .doc,.resource{padding:18px 0 36px}footer{font-size:13px}.set{padding:15px}
+ #toast{font-size:13px;max-width:96%;min-width:0;width:max-content}.filter select{max-width:181px}
 }
-@media(max-width:420px){.hero h1{font-size:7.3vw}.art{top:34%;width:32%}.utils .btn{padding:8px}.navbar nav{gap:22px}#tabs button{padding:0 4px}.brand{font-size:16px}}
-@media(max-width:365px){#tabs span,.utils .zip-label{display:none}.brand{font-size:15px}.navbar nav{gap:18px}.art{top:35%}.hero p{font-size:14px}}
+@media(max-width:499px){
+ #cards{grid-template-columns:1fr;gap:13px}.card{padding:12px 17px 10px}.card h3{margin:8px 0 6px;font-size:19px}.card p{margin-bottom:13px}
+ .actions a{min-height:36px;font-size:14px}#tabs button{padding:0 4px}
+}
+@media(max-width:365px){#tabs span{display:none}.buttons .btn{font-size:12px}.hero p{max-width:66%}.art{right:-35%}.navbar nav a{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.mast,.crumb,.buttons,.fav,.outline,footer,.toolbar,.more,.search,.art,.actions,.after,.resultline,#toast{display:none!important}
  :root,:root[data-mode=dark]{--ink:#111;--paper:white;--wash:white;--edge:#ddd;--soft:#333;--violet:#332572;--tint:#eeebff}
@@ -430,12 +571,11 @@ hr{border:0;border-top:1px solid var(--edge)}
  pre{white-space:pre-wrap;font-size:8pt;color:#111;background:white}.doc:after{content:"© 2026 Cybersecurity Policies and SOPs contributors · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/";font-size:8pt}}
 
 .approval{border:1px solid var(--edge);background:var(--wash);border-radius:10px;padding:14px 16px;margin:26px 0}
-.approval summary{font-weight:700;color:var(--violet)}
+.approval summary{font-weight:700;color:var(--link)}
 .approval table{background:var(--paper)}
-@media(max-width:650px){.wrap{width:91%}.art{right:-3.3%}#toast{font-size:13px;max-width:96%;min-width:0;width:max-content}.filter select{max-width:181px}.search{position:relative}}
-@media(max-width:360px){.hero p{width:68%}.navbar nav{gap:14px}.utils{gap:2px}.cardtop{gap:7px}.code{font-size:11px}.buttons .btn{font-size:12px}}
+@media print{.intro,.hero h1,.hero p,.hero em{background:white;color:black}.intro:before{display:none}}
 </style>
-<script>document.documentElement.classList.add("js");try{document.documentElement.dataset.mode=localStorage.getItem("csl-mode")||"light"}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{document.documentElement.dataset.mode=localStorage.getItem("csl-mode")||"dark"}catch(e){document.documentElement.dataset.mode="dark"}</script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -458,21 +598,21 @@ hr{border:0;border-top:1px solid var(--edge)}
 </svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap navbar">
-<a class="brand" href="#overview"><svg width="37" height="39" viewBox="0 0 37 39" aria-hidden="true"><path fill="var(--purple)" d="M1 3 18.5 10 36 3v17q0 11-17.5 18Q1 31 1 20Z"/><path d="M7 12 18.5 17 30 12M7 19 18.5 24 30 19M18.5 17v13" stroke="var(--paper)" stroke-width="2.6" fill="none" stroke-linejoin="round"/></svg>Cybersecurity Library</a>
-<nav aria-label="Main"><a href="#overview" id="nav-home">Library</a><a href="#starter-sets" id="nav-sets">Starter sets</a><a href="#saved" id="nav-saved"><svg class="i"><use href="#i-save"/></svg>Saved<span id="count"></span></a></nav>
-<div class="utils"><button class="mini" id="theme" title="Toggle theme" aria-label="Toggle theme"><svg class="i"><use href="#i-moon"/></svg></button><a class="btn" href="@@ARCHIVE@@" title="Download the complete library from GitHub"><svg class="i"><use href="#i-download"/></svg><span>Download all</span><span class="zip-label">ZIP</span></a></div>
+<a class="brand" href="#overview" aria-label="InfoSecPolicies home"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path fill="#1eeaff" d="M1 4l19 10L39 4l-6 11 2 5-3 9-12 9L8 29l-3-9 2-5zm9 12 3 10 7 8 7-8 3-10-10 6Z" fill-rule="evenodd"/><path d="m11 19 7 4-5 1zm18 0-7 4 5 1z" fill="white"/><path fill="#259aff" d="m8 3 12 6 12-6-12 10zm10 22h4l-2 5z"/></svg><span>InfoSec<b>Policies</b></span></a>
+<nav aria-label="Main"><a href="#overview" id="nav-home">Library</a><a href="#starter-sets" id="nav-sets">Starter sets</a><a href="#saved" id="nav-saved"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>Saved<span id="count"></span></a></nav>
+<div class="utils"><button class="mini" id="theme" title="Switch theme" aria-label="Switch theme"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></button></div>
 </div></header>
 <main id="main" tabindex="-1">
 <div id="overview">
 <div class="intro"><div class="wrap hero"><div class="copy">
-<h1>Cybersecurity policies,<br><em>SOPs &amp; guides</em></h1>
-<p>63 editable documents for homes, businesses and security teams.</p>
-<div class="search"><svg class="i"><use href="#i-search"/></svg><input id="query" type="search" aria-label="Search by topic, title or ID" placeholder="Search by topic, title or ID" autocomplete="off" spellcheck="false"><kbd>/</kbd></div>
+<h1>Cybersecurity <em>library</em></h1>
+<p>Editable policies, SOPs and guides for home and work.</p>
+<div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="query" type="search" aria-label="Search by topic, title or ID" aria-keyshortcuts="/" placeholder="Search by topic, title or ID" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></div>
 </div>
-<img class="art" src="data:image/svg+xml;base64,@@ART@@" width="560" height="380" alt="">
+<img class="art" src="data:image/svg+xml;base64,@@ART@@" width="920" height="340" alt="">
 </div></div>
 <div id="catalogue" class="wrap">
-@@GROUPS@@
+@@GROUPS@@<span class="route" id="policies"></span><span class="route" id="sops"></span><span class="route" id="guides"></span>
 <div id="saved" hidden><h1>Saved documents</h1><p>Bookmarks are stored in this browser.</p></div>
 <div class="toolbar">
 <div id="tabs" aria-label="Document type" role="group">
@@ -495,11 +635,11 @@ hr{border:0;border-top:1px solid var(--edge)}
 <section id="starter-sets" class="resource"><div class="crumb"><a href="#overview">← Library</a></div>
 <h1>Starter sets</h1><p>Choose a task and work through the documents in order.</p>@@SETS@@</section>
 @@ARTICLES@@
-<section id="appendices" class="resource"><div class="crumb"><a href="#overview">← Library</a></div><div class="prose">@@ADMIN@@</div></section>
+@@ADMIN@@
 </div>
 </main>
-<footer><div class="wrap"><div><b>Cybersecurity Library</b> · Version @@VERSION@@<br>© 2026 Cybersecurity Policies and SOPs contributors</div>
-<nav><a href="#sources">Sources</a><a href="#reuse">CC BY 4.0</a><a href="#adopt">Using templates</a><a href="Cybersecurity_Master.md" download>Master file</a><a href="@@REPO@@" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<footer><div class="wrap"><div><b>InfoSecPolicies</b> · Version @@VERSION@@<br>© 2026 Cybersecurity Policies and SOPs contributors</div>
+<nav><a href="#sources">Sources</a><a href="#reuse">CC BY 4.0</a><a href="#adopt">Using templates</a><a href="@@REPO@@" target="_blank" rel="noopener">GitHub ↗</a></nav>
 </div></footer>
 <div id="toast" hidden role="status"></div>
 <script>"use strict";
@@ -525,7 +665,7 @@ const clean=t=>t.toLowerCase().replace(/[‐‑–—]/g,'-').replace(/\s+/g,' '
 const data=all('.card').map((card,order)=>{
  const {key,kind,focus,group}=card.dataset;
  const doc=$(key);
- return {card,key,kind,group,focus,doc,order,title:clean(card.querySelector('h3').textContent),caption:clean(card.querySelector('p').textContent),body:clean(doc.querySelector('.prose').textContent)}
+ return {card,key,kind,group,focus,doc,order,title:clean(card.querySelector('h3').textContent+' '+doc.querySelector('h1').textContent),caption:clean(card.querySelector('p').textContent+' '+doc.querySelector('.articlehead p').textContent),body:clean(doc.querySelector('.prose').textContent)}
 });
 const index=new Map(data.map(d=>[d.key,d]));
 let bookmarks;
@@ -544,7 +684,7 @@ function updateSaves(){
  }
  $('count').textContent=bookmarks.size||''
 }
-let kind='',savedOnly=false,limit=9,activeDoc=null,navObserver;
+let kind='',savedOnly=false,limit=10,activeDoc=null,navObserver;
 const kindBtns=all('#tabs button'),home=$('overview');
 function filter(){
  const q=clean(query.value), terms=q.split(' ').filter(Boolean);
@@ -578,25 +718,25 @@ function filter(){
  $('emptytitle').textContent=none?'No saved documents yet':'No matching documents';
  $('emptyhint').textContent=none?'Use the bookmark on a document to keep it here.':'Try another phrase or reset the filters.';
  $('more').parentNode.hidden=n<=limit;
- $('more').textContent='Show '+Math.max(0,Math.min(9,n-limit))+' more ('+Math.min(limit,n)+' of '+n+')';
+ $('more').textContent='Show '+Math.max(0,Math.min(5,n-limit))+' more ('+Math.min(limit,n)+' of '+n+')';
  return matches
 }
-function reset(){kind='';query.value='';audience.value='';limit=9}
+function reset(){kind='';query.value='';audience.value='';limit=10}
 function clearRoute(){
- if(location.hash.startsWith('#toc-')||location.hash==='#catalogue'){
+ if($(location.hash.slice(1))?.classList.contains('route')||location.hash==='#catalogue'){
    try{history.replaceState(null,'','#overview')}catch{}
  }
 }
-function typed(){clearRoute();limit=9;filter()}
+function typed(){clearRoute();limit=10;filter()}
 query.addEventListener('input',typed);
 query.addEventListener('keydown',e=>{if(e.key==='Enter'){
  const matches=filter();if(matches.length===1)location.hash=matches[0].item.key;
  else $('catalogue').scrollIntoView()
 }});
-for(const btn of kindBtns)btn.onclick=()=>{kind=btn.dataset.kind;if(audience.value==='guides'&&kind!=='Guide')audience.value='';typed()};
-audience.onchange=()=>{if(audience.value==='guides')kind='Guide';else if(kind==='Guide'&&audience.value)kind='';typed()};
+for(const btn of kindBtns)btn.onclick=()=>{kind=btn.dataset.kind;if((audience.value==='guides'&&kind!=='Guide')||(kind==='Guide'&&audience.value!=='guides')||(kind==='SOP'&&audience.value==='business'))audience.value='';typed()};
+audience.onchange=()=>{if(audience.value==='guides')kind='Guide';else if((kind==='Guide'&&audience.value)||(kind==='SOP'&&audience.value==='business'))kind='';typed()};
 $('clear').onclick=()=>{reset();typed()};
-$('more').onclick=()=>{const current=limit;limit+=9;const found=filter();found[current]?.item.card.querySelector('h3 a').focus({preventScroll:true})};
+$('more').onclick=()=>{const current=limit;limit+=5;const found=filter();found[current]?.item.card.querySelector('h3 a').focus({preventScroll:true})};
 for(const b of all('[data-save]')) b.onclick=()=>{
  const k=b.dataset.save;
  if(bookmarks.has(k))bookmarks.delete(k);else bookmarks.add(k);
@@ -623,7 +763,7 @@ function highlight(doc){
  doc.querySelectorAll('.prose h2').forEach(h=>navObserver.observe(h))
 }
 function route(){
- const id=location.hash.slice(1)||'overview';
+ const id=location.hash==='#appendices'?'adopt':location.hash.slice(1)||'overview';
  const node=$(id)||$('overview');
  const doc=node.closest('#pages>section');
  const anchor=node.closest('.route');
@@ -648,6 +788,7 @@ function route(){
     if(anchor){
      const match=data.find(a=>'toc-'+a.group===anchor.id);
      if(match){kind=match.kind;audience.value=match.focus}
+     else kind=({policies:'Policy',sops:'SOP',guides:'Guide'})[id]||''
     }
    }
    $('saved').hidden=!savedOnly;document.querySelector('.intro').hidden=savedOnly;
@@ -656,7 +797,7 @@ function route(){
  for(const n of all('.navbar nav a'))n.removeAttribute('aria-current');
  const nav=doc?.id==='starter-sets'?'sets':!doc&&savedOnly?'saved':'home';
  $('nav-'+nav).setAttribute('aria-current','page');
- document.title=(doc?doc.querySelector('h1')?.textContent||'Resources':savedOnly?'Saved documents':'Cybersecurity policies, SOPs & guides')+' · Library';
+ document.title=(doc?doc.querySelector('h1')?.textContent||'Resources':savedOnly?'Saved documents':'Cybersecurity library')+' · InfoSecPolicies';
  if(restore&&savedOnly){try{history.replaceState(null,'','#saved')}catch{}}
  if(doc&&node!==doc||anchor||id==='catalogue'){
    const dest=anchor||id==='catalogue'?$('catalogue'):node;
@@ -670,7 +811,7 @@ document.addEventListener('click',async e=>{
  const print=e.target.closest('.print');if(print)window.print();
  const share=e.target.closest('.share');
  if(share){
-  const link=(location.protocol==='file:'?'@@SITE@@':location.href.split('#')[0])+'#'+share.dataset.url;
+  const link='@@SITE@@#'+share.dataset.url;
   try{await navigator.clipboard.writeText(link);note('Link copied')}catch{window.prompt('Copy this document link',link)}
  }
 });

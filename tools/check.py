@@ -69,20 +69,29 @@ def checklink(u):
 for link in re.findall(r'\]\(([^)\n]+)\)',content):
  checklink(link)
 check((root/'assets/cover.png').is_file() and 'assets/cover.png' in landing, 'Missing cover')
+check((root/'assets/social.png').stat().st_size<1000000 and SITE+'assets/social.png' in offline, 'Social preview')
 indexes={main:landing}
 for record in records.values():
  folder=(root/record['word']).parent/'README.rst'
  if folder not in indexes:indexes[folder]=folder.read_text(encoding='utf-8')
+htmlids=re.findall(r'\sid="([^"]+)"',offline)
+check(len(htmlids)==len(set(htmlids)) and set(anchors)<=set(htmlids),'HTML anchors')
+# The reader also provides task links that are not part of the master document.
+for output in [offline,*indexes.values()]:
+ check(not re.search(r'(?:/archive/|/zipball/|/tarball/|\.zip\b|download all|Cybersecurity_Master\.md[">])',output,re.I), 'Combined download link in the public interface')
+check(len(re.findall('class="card" data-key=', offline))==len(records),'Card count')
 for rf,body in indexes.items():
  for link in re.findall(r'<([^>]+)>'+chr(96)+'__',body):
   if link.startswith(SITE):
    link=link[len(SITE):]
    if not link:continue
+   if link.startswith('#'):
+    check(link[1:] in htmlids,(rf,link))
+    refs+=1
+    continue
   if link.endswith('/') and not link.startswith('https://'):
    local_link(rf,link+'README.rst')
   else:checklink(link)
-htmlids=re.findall(r'\sid="([^"]+)"',offline)
-check(len(htmlids)==len(set(htmlids)) and set(anchors)<=set(htmlids),'HTML anchors')
 for link in re.findall(r'<a [^>]*?href="([^"]+)"',offline):
  if link.startswith('#'):check(link[1:] in htmlids,link)
  elif not link.startswith(('https://','http://')):local_link(main,link)
