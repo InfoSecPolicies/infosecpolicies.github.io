@@ -1,88 +1,89 @@
 .. image:: assets/cover.png
-   :alt: InfoSecPolicies. Open the cybersecurity library.
+   :alt: InfoSecPolicies v1.0 — Open the cybersecurity library of 63 editable policies, SOPs and guides.
    :target: https://infosecpolicies.github.io/
 
-`Explore the library ↗ <https://infosecpolicies.github.io/>`__   ·   `Starter sets <https://infosecpolicies.github.io/#starter-sets>`__   ·   `Sources <https://infosecpolicies.github.io/#sources>`__   ·   `Reuse & attribution <https://infosecpolicies.github.io/#reuse>`__
+|policies| |sops| |guides| |sets|
 
-Cybersecurity policies, SOPs and guides
-=======================================
+`Search the library <https://infosecpolicies.github.io/>`__ by topic or document ID. Each policy, standard operating procedure (SOP) and guide has an online reader and an editable Word template.
 
-`40 policies <https://infosecpolicies.github.io/#policies>`__   ·   `18 SOPs <https://infosecpolicies.github.io/#sops>`__   ·   `5 guides <https://infosecpolicies.github.io/#guides>`__   ·   **Version 1.0**
+Choose a starter set
+====================
 
-Build a security plan for your home or workplace. Read a document online, then download its editable Word template and adapt the checklist, responsibilities and forms to your needs.
+|home| |small|
+|audit| |response|
 
-Start with a task
------------------
+`Teenagers & supported users <https://infosecpolicies.github.io/#set-family>`__   ·   `Multi-site businesses <https://infosecpolicies.github.io/#set-medium>`__   ·   `Office security <https://infosecpolicies.github.io/#set-office>`__
 
-.. list-table::
-   :widths: 43 43 14
-   :header-rows: 1
+Inside the library
+==================
 
-   * - I need to…
-     - Read online
-     - Edit
-   * - Recover from a cyber incident at home
-     - `Home disaster recovery <https://infosecpolicies.github.io/#hsp-02>`__
-     - `Word ↓ <https://infosecpolicies.github.io/home/sops/home-disaster.docx>`__
-   * - Set security responsibilities at work
-     - `Information security <https://infosecpolicies.github.io/#pol-01>`__
-     - `Word ↓ <https://infosecpolicies.github.io/policies/information-security.docx>`__
-   * - Prepare an office audit
-     - `Office security audit <https://infosecpolicies.github.io/#sop-36>`__
-     - `Word ↓ <https://infosecpolicies.github.io/sops/cybersecurity-audit.docx>`__
-   * - Protect a small business
-     - `Small business security <https://infosecpolicies.github.io/#biz-02>`__
-     - `Word ↓ <https://infosecpolicies.github.io/business/small-business.docx>`__
-   * - Respond to ransomware
-     - `Ransomware response <https://infosecpolicies.github.io/#sop-21>`__
-     - `Word ↓ <https://infosecpolicies.github.io/sops/ransomware-response.docx>`__
-   * - Check CERT-In audit guidance
-     - `CERT-In audit guidance <https://infosecpolicies.github.io/#ref-03>`__
-     - `Word ↓ <https://infosecpolicies.github.io/guides/india-audit-guidance.docx>`__
+.. image:: assets/directory.png
+   :alt: 40 policies, 18 SOPs and 5 guides. Office policies 29, office SOPs 15, home policies 7, guides 5, business policies 4 and home SOPs 3.
+   :target: https://github.com/InfoSecPolicies/infosecpolicies.github.io/blob/main/registers/control-matrix.csv
 
-Browse by collection
---------------------
+The `control matrix <registers/control-matrix.csv>`__ lists each document, the checks it supports and the evidence to keep. The `starter set index <registers/starter-sets.csv>`__ shows which documents belong together.
 
-.. list-table::
-   :widths: 32 51 17
-   :header-rows: 1
+Open a template
+===============
 
-   * - Collection
-     - Topics
-     - On GitHub
-   * - `Office policies (29) <https://infosecpolicies.github.io/#toc-org-policies>`__
-     - Access, devices, cloud services and governance
-     - `View index <policies/>`__
-   * - `Office procedures (15) <https://infosecpolicies.github.io/#toc-org-sops>`__
-     - Backups, incident response, audits and recovery
-     - `View index <sops/>`__
-   * - `Business policies (4) <https://infosecpolicies.github.io/#toc-business>`__
-     - Security for small and growing businesses
-     - `View index <business/>`__
-   * - `Household policies (7) <https://infosecpolicies.github.io/#toc-home-policies>`__
-     - Family accounts, data sharing and smart devices
-     - `View index <home/policies/>`__
-   * - `Household procedures (3) <https://infosecpolicies.github.io/#toc-home-sops>`__
-     - Household risks, security checks and recovery
-     - `View index <home/sops/>`__
-   * - `Reference guides (5) <https://infosecpolicies.github.io/#toc-guides>`__
-     - Indian cyber law, CERT-In audits and forensic logs
-     - `View index <guides/>`__
+Select a title to read it online. Choose **Word** to edit an individual copy.
 
-Make it your own
-----------------
+**Home & family**  —  `Home disaster recovery <https://infosecpolicies.github.io/#hsp-02>`__ (`Word ↓ <https://infosecpolicies.github.io/home/sops/home-disaster.docx>`__)   ·   `Home security audit <https://infosecpolicies.github.io/#hsp-03>`__ (`Word ↓ <https://infosecpolicies.github.io/home/sops/home-audit.docx>`__)
 
-1. **Choose a starting point.** Try a `home checklist <https://infosecpolicies.github.io/#set-home>`__, a `small business plan <https://infosecpolicies.github.io/#set-small>`__ or an `audit plan <https://infosecpolicies.github.io/#set-audit>`__.
-2. **Adapt a private copy.** Replace placeholders, name the people responsible and agree on a review date.
-3. **Test the steps.** Record what happened, fix any gaps and approve the revised draft.
+**Workplace**  —  `Information security <https://infosecpolicies.github.io/#pol-01>`__ (`Word ↓ <https://infosecpolicies.github.io/policies/information-security.docx>`__)   ·   `Small business security <https://infosecpolicies.github.io/#biz-02>`__ (`Word ↓ <https://infosecpolicies.github.io/business/small-business.docx>`__)
 
-**Keep completed forms private.** Remove personal data, credentials and incident evidence from examples before contributing.
+**Audit & response**  —  `Office security audit <https://infosecpolicies.github.io/#sop-36>`__ (`Word ↓ <https://infosecpolicies.github.io/sops/cybersecurity-audit.docx>`__)   ·   `Ransomware response <https://infosecpolicies.github.io/#sop-21>`__ (`Word ↓ <https://infosecpolicies.github.io/sops/ransomware-response.docx>`__)
 
-Sources and reuse
------------------
+**India & CERT-In**  —  `Cyber law for users <https://infosecpolicies.github.io/#ref-02>`__ (`Word ↓ <https://infosecpolicies.github.io/guides/india-user-rights.docx>`__)   ·   `CERT-In audit guidance <https://infosecpolicies.github.io/#ref-03>`__ (`Word ↓ <https://infosecpolicies.github.io/guides/india-audit-guidance.docx>`__)
 
-`Adoption guide <https://infosecpolicies.github.io/#adopt>`__   ·   `Control matrix <registers/control-matrix.csv>`__   ·   `Source register <https://infosecpolicies.github.io/#sources>`__   ·   `Contribute <https://infosecpolicies.github.io/#contribute>`__
+**Forensic logs**  —  `Windows forensic logs <https://infosecpolicies.github.io/#ref-04>`__ (`Word ↓ <https://infosecpolicies.github.io/guides/windows-forensic-logs.docx>`__)   ·   `Linux forensic logs <https://infosecpolicies.github.io/#ref-05>`__ (`Word ↓ <https://infosecpolicies.github.io/guides/linux-forensic-logs.docx>`__)
 
-These drafts are starting points. Check which legal, sector and contractual requirements apply to you.
+Browse on GitHub
+================
 
-© 2026 Cybersecurity Policies and SOPs contributors. Documents and forms use `CC BY 4.0 <LICENSES/CC-BY-4.0.txt>`__. `Give credit <https://infosecpolicies.github.io/#credit-example>`__ and identify changes when sharing. Scripts use the `MIT licence <LICENSES/MIT.txt>`__. DM Sans uses the `SIL Open Font License <assets/DM-Sans-OFL.txt>`__. See `licence scope <LICENSE.txt>`__.
+`Office policies <policies/>`__   ·   `Office procedures <sops/>`__   ·   `Business policies <business/>`__   ·   `Household policies <home/policies/>`__   ·   `Household procedures <home/sops/>`__   ·   `Reference guides <guides/>`__
+
+Adapt and share
+===============
+
+For example, use the `backup and restoration SOP <https://infosecpolicies.github.io/#sop-23>`__ to choose a test file, agree on a recovery time and record the result in the `restoration forms <https://infosecpolicies.github.io/#sop-23-forms>`__.
+
+Work in a private copy. Assign owners, set a review date and test the steps. Keep completed forms, credentials and incident evidence out of this public repository.
+
+`Adoption guide <https://infosecpolicies.github.io/#adopt>`__   ·   `Official sources <https://infosecpolicies.github.io/#sources>`__   ·   `Contribute <https://infosecpolicies.github.io/#contribute>`__   ·   `Sensitive reports <https://infosecpolicies.github.io/#security>`__
+
+**Version 1.0**  ·  Documents and forms use `CC BY 4.0 <LICENSES/CC-BY-4.0.txt>`__. `Credit the authors <https://infosecpolicies.github.io/#credit-example>`__ and identify changes. Scripts use the `MIT licence <LICENSES/MIT.txt>`__.
+
+© 2026 Cybersecurity Policies and SOPs contributors   ·   `Licence scope <LICENSE.txt>`__   ·   `DM Sans <assets/DM-Sans-OFL.txt>`__
+
+.. |policies| image:: assets/nav-policies.png
+   :alt: 40 policies
+   :target: https://infosecpolicies.github.io/#policies
+
+.. |sops| image:: assets/nav-sops.png
+   :alt: 18 SOPs
+   :target: https://infosecpolicies.github.io/#sops
+
+.. |guides| image:: assets/nav-guides.png
+   :alt: 5 guides
+   :target: https://infosecpolicies.github.io/#guides
+
+.. |sets| image:: assets/nav-sets.png
+   :alt: All seven starter sets
+   :target: https://infosecpolicies.github.io/#starter-sets
+
+.. |home| image:: assets/nav-home.png
+   :alt: Home and family — accounts, Wi-Fi and recovery
+   :target: https://infosecpolicies.github.io/#set-home
+
+.. |small| image:: assets/nav-small.png
+   :alt: Small business — payments, staff access and backups
+   :target: https://infosecpolicies.github.io/#set-small
+
+.. |audit| image:: assets/nav-audit.png
+   :alt: Security audits — scope, evidence and follow-up
+   :target: https://infosecpolicies.github.io/#set-audit
+
+.. |response| image:: assets/nav-response.png
+   :alt: Incident response — triage, containment and recovery
+   :target: https://infosecpolicies.github.io/#set-response

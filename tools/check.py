@@ -45,7 +45,7 @@ for f in (root/'tools').glob('*.py'):
  text=f.read_text(encoding='utf-8')
  check('# SPDX-License-Identifier: MIT' in text and all('# '+s in text for s in mit.splitlines() if s),f)
 from master import load, MASTER, ANCHOR
-from reader import SITE, CAPTIONS
+from reader import SITE, CAPTIONS, REPO
 content, records, blocks = load()
 main = root/'README.rst'
 landing = main.read_text(encoding='utf-8')
@@ -70,6 +70,15 @@ for link in re.findall(r'\]\(([^)\n]+)\)',content):
  checklink(link)
 check((root/'assets/cover.png').is_file() and 'assets/cover.png' in landing, 'Missing cover')
 check((root/'assets/social.png').stat().st_size<1000000 and SITE+'assets/social.png' in offline, 'Social preview')
+# Counts are also printed in the v1.0 graphics. Flag changes before publication.
+from collections import Counter
+check(Counter(r['audience'] for r in records.values())=={
+ 'Organisation policies':29,'Organisation SOPs':15,'Household policies':7,
+ 'Household SOPs':3,'Business policies':4,'Reference guides':5},
+ 'Update the collection graphic, README labels and expected counts for this edition.')
+check(Counter(r['type'] for r in records.values())=={'Policy':40,'SOP':18,'Guide':5},
+ 'Refresh the type labels and graphs for the new edition.')
+check('assets/directory.png' in landing,'Missing distribution chart')
 indexes={main:landing}
 for record in records.values():
  folder=(root/record['word']).parent/'README.rst'
@@ -81,7 +90,12 @@ for output in [offline,*indexes.values()]:
  check(not re.search(r'(?:/archive/|/zipball/|/tarball/|\.zip\b|download all|Cybersecurity_Master\.md[">])',output,re.I), 'Combined download link in the public interface')
 check(len(re.findall('class="card" data-key=', offline))==len(records),'Card count')
 for rf,body in indexes.items():
- for link in re.findall(r'<([^>]+)>'+chr(96)+'__',body):
+ for src in re.findall(r'(?m)^\.\. (?:\|[^|]+\| )?image:: (\S+)$',body):
+  local_link(rf,src)
+ targets=re.findall(r'(?m)^\s+:target: (\S+)$',body)
+ for link in targets+re.findall(r'<([^>]+)>'+chr(96)+'__',body):
+  if link.startswith(REPO+'/blob/main/'):
+   link=link[len(REPO+'/blob/main/'):]
   if link.startswith(SITE):
    link=link[len(SITE):]
    if not link:continue

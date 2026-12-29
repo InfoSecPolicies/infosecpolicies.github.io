@@ -56300,7 +56300,7 @@ function clearRoute(){
 function typed(){clearRoute();limit=10;filter()}
 query.addEventListener('input',typed);
 query.addEventListener('keydown',e=>{if(e.key==='Enter'){
- const matches=filter();if(matches.length===1)location.hash=matches[0].item.key;
+ const matches=filter();if(matches.length===1){rememberList();location.hash=matches[0].item.key}
  else $('catalogue').scrollIntoView()
 }});
 for(const btn of kindBtns)btn.onclick=()=>{kind=btn.dataset.kind;if((audience.value==='guides'&&kind!=='Guide')||(kind==='Guide'&&audience.value!=='guides')||(kind==='SOP'&&audience.value==='business'))audience.value='';typed()};
@@ -56332,11 +56332,27 @@ function highlight(doc){
  },{rootMargin:'-14% 0% -62% 0%'});
  doc.querySelectorAll('.prose h2').forEach(h=>navObserver.observe(h))
 }
-function route(){
+// Store only an opaque key in browser history. Keep search terms in memory
+// for this page's lifetime so they do not appear in URLs or persistent storage.
+const previousLists=new Map();
+let listID=0;
+function rememberList(){
+ if(activeDoc||home.hidden)return;
+ const key=history.state?.listID||String(++listID)+'-'+Date.now();
+ try{history.replaceState({listID:key},'')}catch{return}
+ previousLists.set(key,{kind,savedOnly,limit,phrase:query.value,audience:audience.value,y:window.scrollY});
+ if(previousLists.size>40)previousLists.delete(previousLists.keys().next().value)
+}
+function restoreList(entry){
+ kind=entry.kind;savedOnly=entry.savedOnly;limit=entry.limit;
+ query.value=entry.phrase;audience.value=entry.audience
+}
+function route(fromHistory=false){
  const id=location.hash==='#appendices'?'adopt':location.hash.slice(1)||'overview';
  const node=$(id)||$('overview');
  const doc=node.closest('#pages>section');
  const anchor=node.closest('.route');
+ const entry=fromHistory&&!doc?previousLists.get(history.state?.listID):null;
  const restore=!doc&&id==='catalogue'&&activeDoc;
  const old=activeDoc;
  activeDoc=doc;
@@ -56353,7 +56369,8 @@ function route(){
    if(node.matches('.set,.approval'))node.open=true;
  }else{
    highlight(null);
-   if(!restore&&id!=='main'){
+   if(entry)restoreList(entry);
+   else if(!restore&&id!=='main'){
     savedOnly=id==='saved';reset();
     if(anchor){
      const match=data.find(a=>'toc-'+a.group===anchor.id);
@@ -56368,16 +56385,20 @@ function route(){
  const nav=doc?.id==='starter-sets'?'sets':!doc&&savedOnly?'saved':'home';
  $('nav-'+nav).setAttribute('aria-current','page');
  document.title=(doc?doc.querySelector('h1')?.textContent||'Resources':savedOnly?'Saved documents':'Cybersecurity library')+' · InfoSecPolicies';
- if(restore&&savedOnly){try{history.replaceState(null,'','#saved')}catch{}}
+ if(!entry&&restore&&savedOnly){try{history.replaceState(null,'','#saved')}catch{}}
+ if(entry){window.scrollTo(0,entry.y);return}
  if(doc&&node!==doc||anchor||id==='catalogue'){
    const dest=anchor||id==='catalogue'?$('catalogue'):node;
    dest.scrollIntoView({block:'start'});
  }else window.scrollTo(0,0);
 }
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>route(true));
 document.addEventListener('click',async e=>{
  const a=e.target.closest('a[href^="#"]');
- if(a&&a.hash===location.hash){e.preventDefault();route()}
+ if(a&&!e.defaultPrevented&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey){
+  if(a.hash===location.hash){e.preventDefault();route()}
+  else rememberList()
+ }
  const print=e.target.closest('.print');if(print)window.print();
  const share=e.target.closest('.share');
  if(share){
@@ -56388,7 +56409,7 @@ document.addEventListener('click',async e=>{
 document.addEventListener('keydown',e=>{
  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){
   e.preventDefault();
-  if(activeDoc||savedOnly){location.hash='overview';setTimeout(()=>query.focus(),40)}
+  if(activeDoc||savedOnly){rememberList();location.hash='overview';setTimeout(()=>query.focus(),40)}
   else query.focus()
  }
 });
