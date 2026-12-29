@@ -112,13 +112,6 @@ GROUP_INFO={
    'home-policies':'Family accounts, data sharing and smart devices',
    'home-sops':'Household risks, security checks and recovery',
    'guides':'Indian cyber law, CERT-In audits and forensic logs'}
-QUICK=[
-    ('Recover from a cyber incident at home','HSP-02'),
-    ('Set security responsibilities at work','POL-01'),
-    ('Prepare an office audit','SOP-36'),
-    ('Protect a small business','BIZ-02'),
-    ('Respond to ransomware','SOP-21'),
-    ('Check CERT-In audit guidance','REF-03')]
 # Compact catalogue labels. The documents and folder indexes retain their full titles.
 CARD={k:(title,lead) for k,title,lead in (line.split('|') for line in """
 POL-01|Information security|Define the scope of your programme and assign responsibility for risks.
@@ -202,38 +195,61 @@ def write_readmes(docs,version):
         return rstlink('Word ↓',SITE+docs[k]['word'])
     def save(directory,chunks):
         (ROOT/directory/'README.rst').write_bytes(('\n\n'.join(chunks).strip()+'\n').encode())
-    cover='.. image:: assets/cover.png\n   :alt: InfoSecPolicies. Open the cybersecurity library.\n   :target: '+SITE
+    cover='.. image:: assets/cover.png\n   :alt: InfoSecPolicies v'+version+' — Open the cybersecurity library of '+str(len(docs))+' editable policies, SOPs and guides.\n   :target: '+SITE
     def nav(items):
         return '   ·   '.join(items)
     counts={t:sum(1 for d in docs.values() if d['type']==t) for t in ('Policy','SOP','Guide')}
-    totals=nav([view('policies',f"{counts['Policy']} policies"),view('sops',f"{counts['SOP']} SOPs"),view('guides',f"{counts['Guide']} guides"),'**Version '+version+'**'])
+    # Local PNG labels work with GitHub's reStructuredText renderer. Keep their
+    # counts and the cover in sync with the library when preparing a new edition.
+    links=[
+        ('policies','policies',str(counts['Policy'])+' policies'),
+        ('sops','sops',str(counts['SOP'])+' SOPs'),
+        ('guides','guides',str(counts['Guide'])+' guides'),
+        ('sets','starter-sets','All seven starter sets'),
+        ('home','set-home','Home and family — accounts, Wi-Fi and recovery'),
+        ('small','set-small','Small business — payments, staff access and backups'),
+        ('audit','set-audit','Security audits — scope, evidence and follow-up'),
+        ('response','set-response','Incident response — triage, containment and recovery')]
+    images=['.. |'+k+'| image:: assets/nav-'+k+'.png\n   :alt: '+alt+'\n   :target: '+SITE+'#'+anchor for k,anchor,alt in links]
     landing=[cover,
-        nav([rstlink('Explore the library ↗',SITE),view('starter-sets','Starter sets'),view('sources','Sources'),view('reuse','Reuse & attribution')]),
-        heading('Cybersecurity policies, SOPs and guides','='),
-        totals,
-        'Build a security plan for your home or workplace. Read a document online, then download its editable Word template and adapt the checklist, responsibilities and forms to your needs.',
-        heading('Start with a task'),
-        table(['I need to…','Read online','Edit'],[[label,view(k,CARD[k][0]),word(k)] for label,k in QUICK],'43 43 14'),
-        heading('Browse by collection')]
-    rows=[]
+        '|policies| |sops| |guides| |sets|',
+        rstlink('Search the library',SITE)+' by topic or document ID. Each policy, standard operating procedure (SOP) and guide has an online reader and an editable Word template.',
+        heading('Choose a starter set','='),
+        '|home| |small|\n|audit| |response|',
+        nav([view('set-family','Teenagers & supported users'),view('set-medium','Multi-site businesses'),view('set-office','Office security')]),
+        heading('Inside the library','='),
+        '.. image:: assets/directory.png\n   :alt: 40 policies, 18 SOPs and 5 guides. Office policies 29, office SOPs 15, home policies 7, guides 5, business policies 4 and home SOPs 3.\n   :target: '+REPO+'/blob/main/registers/control-matrix.csv',
+        'The '+rstlink('control matrix','registers/control-matrix.csv')+' lists each document, the checks it supports and the evidence to keep. The '+rstlink('starter set index','registers/starter-sets.csv')+' shows which documents belong together.',
+        heading('Open a template','='),
+        'Select a title to read it online. Choose **Word** to edit an individual copy.']
+    for name,ids in [
+        ('Home & family',['HSP-02','HSP-03']),
+        ('Workplace',['POL-01','BIZ-02']),
+        ('Audit & response',['SOP-36','SOP-21']),
+        ('India & CERT-In',['REF-02','REF-03']),
+        ('Forensic logs',['REF-04','REF-05'])]:
+        line='**'+name+'**  —  '+nav([view(k,CARD[k][0])+' ('+word(k)+')' for k in ids])
+        landing.append(line)
+    folders=[]
     for audience,(slug,label) in GROUPS.items():
         ks=sorted(k for k,d in docs.items() if d['audience']==audience)
         folder=Path(docs[ks[0]]['word']).parent
-        rows.append([view('toc-'+slug,label+' ('+str(len(ks))+')'),GROUP_INFO[slug],rstlink('View index',folder.as_posix()+'/')])
+        folders.append(rstlink(label,folder.as_posix()+'/'))
         page=[heading(label,'='),nav([view('toc-'+slug,'Browse online ↗'),rstlink('All collections',REPO+'#readme'),view('starter-sets','Starter sets')]),
            GROUP_INFO[slug]+'. Select a title to read it or choose **Word** for an editable copy.',
            table(['Read online','What you can do','Edit'],[[view(k,k+' · '+docs[k]['title']),CAPTIONS[k],word(k)]for k in ks],'35 51 14'),
            nav(['Version '+version,'© 2026 Cybersecurity Policies and SOPs contributors',view('reuse','CC BY 4.0')])]
         save(folder,page)
-    landing +=[table(['Collection','Topics','On GitHub'],rows,'32 51 17'),
-        heading('Make it your own'),
-        '1. **Choose a starting point.** Try a '+view('set-home','home checklist')+', a '+view('set-small','small business plan')+' or an '+view('set-audit','audit plan')+'.\n2. **Adapt a private copy.** Replace placeholders, name the people responsible and agree on a review date.\n3. **Test the steps.** Record what happened, fix any gaps and approve the revised draft.',
-        '**Keep completed forms private.** Remove personal data, credentials and incident evidence from examples before contributing.',
-        heading('Sources and reuse'),
-        nav([view('adopt','Adoption guide'),rstlink('Control matrix','registers/control-matrix.csv'),view('sources','Source register'),view('contribute','Contribute')]),
-        'These drafts are starting points. Check which legal, sector and contractual requirements apply to you.',
-        '© 2026 Cybersecurity Policies and SOPs contributors. Documents and forms use '+rstlink('CC BY 4.0','LICENSES/CC-BY-4.0.txt')+'. '+view('credit-example','Give credit')+' and identify changes when sharing. Scripts use the '+rstlink('MIT licence','LICENSES/MIT.txt')+'. DM Sans uses the '+rstlink('SIL Open Font License','assets/DM-Sans-OFL.txt')+'. See '+rstlink('licence scope','LICENSE.txt')+'.']
-    save(Path('.'),landing)
+    landing +=[
+        heading('Browse on GitHub','='),
+        nav(folders),
+        heading('Adapt and share','='),
+        'For example, use the '+view('sop-23','backup and restoration SOP')+' to choose a test file, agree on a recovery time and record the result in the '+view('sop-23-forms','restoration forms')+'.',
+        'Work in a private copy. Assign owners, set a review date and test the steps. Keep completed forms, credentials and incident evidence out of this public repository.',
+        nav([view('adopt','Adoption guide'),view('sources','Official sources'),view('contribute','Contribute'),view('security','Sensitive reports')]),
+        '**Version '+version+'**  ·  Documents and forms use '+rstlink('CC BY 4.0','LICENSES/CC-BY-4.0.txt')+'. '+view('credit-example','Credit the authors')+' and identify changes. Scripts use the '+rstlink('MIT licence','LICENSES/MIT.txt')+'.',
+        '© 2026 Cybersecurity Policies and SOPs contributors   ·   '+rstlink('Licence scope','LICENSE.txt')+'   ·   '+rstlink('DM Sans','assets/DM-Sans-OFL.txt')]
+    save(Path('.'),landing+images)
 
 def generate():
     text, records, blocks = load()
@@ -730,7 +746,7 @@ function clearRoute(){
 function typed(){clearRoute();limit=10;filter()}
 query.addEventListener('input',typed);
 query.addEventListener('keydown',e=>{if(e.key==='Enter'){
- const matches=filter();if(matches.length===1)location.hash=matches[0].item.key;
+ const matches=filter();if(matches.length===1){rememberList();location.hash=matches[0].item.key}
  else $('catalogue').scrollIntoView()
 }});
 for(const btn of kindBtns)btn.onclick=()=>{kind=btn.dataset.kind;if((audience.value==='guides'&&kind!=='Guide')||(kind==='Guide'&&audience.value!=='guides')||(kind==='SOP'&&audience.value==='business'))audience.value='';typed()};
@@ -762,11 +778,27 @@ function highlight(doc){
  },{rootMargin:'-14% 0% -62% 0%'});
  doc.querySelectorAll('.prose h2').forEach(h=>navObserver.observe(h))
 }
-function route(){
+// Store only an opaque key in browser history. Keep search terms in memory
+// for this page's lifetime so they do not appear in URLs or persistent storage.
+const previousLists=new Map();
+let listID=0;
+function rememberList(){
+ if(activeDoc||home.hidden)return;
+ const key=history.state?.listID||String(++listID)+'-'+Date.now();
+ try{history.replaceState({listID:key},'')}catch{return}
+ previousLists.set(key,{kind,savedOnly,limit,phrase:query.value,audience:audience.value,y:window.scrollY});
+ if(previousLists.size>40)previousLists.delete(previousLists.keys().next().value)
+}
+function restoreList(entry){
+ kind=entry.kind;savedOnly=entry.savedOnly;limit=entry.limit;
+ query.value=entry.phrase;audience.value=entry.audience
+}
+function route(fromHistory=false){
  const id=location.hash==='#appendices'?'adopt':location.hash.slice(1)||'overview';
  const node=$(id)||$('overview');
  const doc=node.closest('#pages>section');
  const anchor=node.closest('.route');
+ const entry=fromHistory&&!doc?previousLists.get(history.state?.listID):null;
  const restore=!doc&&id==='catalogue'&&activeDoc;
  const old=activeDoc;
  activeDoc=doc;
@@ -783,7 +815,8 @@ function route(){
    if(node.matches('.set,.approval'))node.open=true;
  }else{
    highlight(null);
-   if(!restore&&id!=='main'){
+   if(entry)restoreList(entry);
+   else if(!restore&&id!=='main'){
     savedOnly=id==='saved';reset();
     if(anchor){
      const match=data.find(a=>'toc-'+a.group===anchor.id);
@@ -798,16 +831,20 @@ function route(){
  const nav=doc?.id==='starter-sets'?'sets':!doc&&savedOnly?'saved':'home';
  $('nav-'+nav).setAttribute('aria-current','page');
  document.title=(doc?doc.querySelector('h1')?.textContent||'Resources':savedOnly?'Saved documents':'Cybersecurity library')+' · InfoSecPolicies';
- if(restore&&savedOnly){try{history.replaceState(null,'','#saved')}catch{}}
+ if(!entry&&restore&&savedOnly){try{history.replaceState(null,'','#saved')}catch{}}
+ if(entry){window.scrollTo(0,entry.y);return}
  if(doc&&node!==doc||anchor||id==='catalogue'){
    const dest=anchor||id==='catalogue'?$('catalogue'):node;
    dest.scrollIntoView({block:'start'});
  }else window.scrollTo(0,0);
 }
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>route(true));
 document.addEventListener('click',async e=>{
  const a=e.target.closest('a[href^="#"]');
- if(a&&a.hash===location.hash){e.preventDefault();route()}
+ if(a&&!e.defaultPrevented&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey){
+  if(a.hash===location.hash){e.preventDefault();route()}
+  else rememberList()
+ }
  const print=e.target.closest('.print');if(print)window.print();
  const share=e.target.closest('.share');
  if(share){
@@ -818,7 +855,7 @@ document.addEventListener('click',async e=>{
 document.addEventListener('keydown',e=>{
  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){
   e.preventDefault();
-  if(activeDoc||savedOnly){location.hash='overview';setTimeout(()=>query.focus(),40)}
+  if(activeDoc||savedOnly){rememberList();location.hash='overview';setTimeout(()=>query.focus(),40)}
   else query.focus()
  }
 });
